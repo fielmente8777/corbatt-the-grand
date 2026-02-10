@@ -8,6 +8,7 @@ import "./globals.css";
 import "./style.scss";
 import NavBar from "@/components/navbar/NavBar";
 import Footer from "@/components/footer/Footer";
+import Script from "next/script";
 
 const rozha = Rozha_One({
   subsets: ["latin"],
@@ -74,6 +75,16 @@ export default function RootLayout({
         </WebProvider>
       </body>
       {/* <!-- Eazbot Script (Next.js) --> */}
+<Script id="chatbot-config" strategy="afterInteractive">
+  { `
+    window.eazbotConfig = {
+       ndid: "a012ef6d-452e-4512-a3f1-ceb87f356bba",
+       hid: "26723586",
+    };
+  ` }
+</Script>
+<Script
+  src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js"
     </html>
   );
 }
