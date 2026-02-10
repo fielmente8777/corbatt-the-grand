@@ -1,197 +1,51 @@
-import { CountriesIcon, CustomMadeIcon, FillLinkedinIcon, ProjectIcon } from "@/utils/icons";
-
-export const landingPageData = {
-  bannerData: {
-    title:
-      "<b class='max-md:text-[2.5rem]'>AI-Powered</b> <br/> Hospitality Furnishing Solution",
-    images: ["/banner.webp", "/dlms_1.webp", "/dlms_2.webp", "/dlms_3.webp"],
-  },
-  title: ["Sofas & Seating", "Beds & Bedroom Furniture"],
-
-  aboutData: {
-    title: "About <b>DLMS</b>",
-    description: [
-      "For over 5 years, <b>DLMS Furnishings</b> has been the trusted partner behind the world's most memorable hotels. We understand that a guest's experience is defined not just by service, but by the comfort of the chair, the elegance of the lighting, and the functionality of the space.",
-      "At <b>DLMS Furnishings</b>, we design and supply contract-grade furniture and fixtures specifically engineered for the demands of the hospitality industry. We combine award-winning design with commercial-grade durability, ensuring your spaces look stunning on opening day and for years to come. Let us help you create spaces that guests love and operations teams appreciate.",
-      "<b>Mission:</b> Delivering design-led, contract-grade FF&E solutions through reliable global partnerships.",
-      "<b>Vision:</b> To set the standard for refined hospitality environments through timeless design, exceptional craftsmanship, and flawless execution.",
-    ],
-    images: ["/about-1.webp", "/about-2.webp", "/about-3.png"],
-    link: {
-      href: "#",
-      label: "Contact Us",
-    },
-  },
-
-  onlinePlatforms: {
-    title: "HIGHEST RATINGS ON ONLINE PLATFORMS",
-    cards: [
-      {
-        icon: <FillLinkedinIcon />,
-        partnerName: "TripAdvisor",
-        ratings: "4.9/5",
-      },
-      {
-        icon: <FillLinkedinIcon />,
-        partnerName: "Booking.com",
-        ratings: "7.5/10",
-      },
-      {
-        icon: <FillLinkedinIcon />,
-        partnerName: "Hotels.com",
-        ratings: "8.4/10",
-      },
-      {
-        icon: <FillLinkedinIcon />,
-        partnerName: "Expedia",
-        ratings: "8.4/10",
-      },
-    ],
-  },
-
-  clientsData: {
-    title: "Our Clients",
-    subtitle: "Who We <b>Work With</b>",
-    description:
-      "We collaborate with hospitality brands, hotel owners, and developers to deliver seamlessly executed furnishing solutions. Working closely with architects, designers, and project teams, we support premium and large-scale hospitality projects worldwide with precision, consistency, and design excellence.",
-    sectors: [
-      { title: ["Hotel", "Furniture"], src: "/im-5.webp" },
-      { title: ["Restaurant", "Furniture"], src: "/dlms_5.webp" },
-      { title: ["Cafe & Bar", "Furniture"], src: "/dlms_6.webp" },
-      { title: ["Co-Living", "Furniture"], src: "/dlms_7.webp" },
-      { title: ["Bnb", "Furniture"], src: "/dlms_4.webp" },
-    ],
-    link: {
-      href: "#",
-      label: "Contact Us",
-    },
-  },
-
-  whyPartnerData: {
-    title: "Why Partner Choose <b>DLMS</b> ?",
-    link: {
-      href: "#",
-      label: "Contact Us",
-    },
-    points: [
-      "<b>End-to-End Service:</b> Sourcing, procurement, warehousing, and white-glove installation.",
-
-      "<b>Global Sourcing, Local Partnership:</b> Access to global manufacturers with management.",
-      "<b>Hospitality Specific Expertise:</b> Products built for high-traffic, safety, & ease maintenance.",
-      "<b>Reliable Supply Chain:</b> Timely delivery that keeps your project on schedule and budget.",
-    ],
-  },
-  aiSolutionData: {
-    title: "Our AI-Powered Solution",
-    subtitle: "Crafted for <b>Hospitality</b>",
-    description:
-      "Powered by advanced technology, responsible practices, and tailored expertise, DLMS delivers end-to-end furnishing solutions for the hospitality industry, from Concept Design & Strategic Sourcing to Integrated Manufacturing, Global Installation, and Flexible Financing.",
-
-    video: {
-      src: "https://eazotel-client-webp-images.s3.ap-south-1.amazonaws.com/dlms/GettyImages.mp4",
-      thumbnail: "video/mp4",
-    },
-  },
-  milestoneData: {
-    stats: [
-      {
-        value: "500+",
-        label: "Projects <span>Delivered</span>",
-        icon: <ProjectIcon />,
-      },
-      {
-        value: "12+",
-        label: "Countries <span>Served</span>",
-        icon: <CountriesIcon />,
-      },
-      {
-        value: "100%",
-        label: "Custom <span>Made</span>",
-        icon: <CustomMadeIcon />,
-      },
-    ],
-  },
-
-  teamData: {
-    title: "Our Team",
-    subtitle:
-      "Meet the experts behind hospitality furnishing <b>excellence</b>",
-    members: [
-      {
-        name: "Rahul Mehta",
-        role: "Lorem Ipsum",
-        src: "/im-4.webp",
-      },
-      {
-        name: "Ananya Sharma",
-        role: "Lorem Ipsum",
-        src: "/im-3.webp",
-      },
-      {
-        name: "Vikram Singh",
-        role: "Lorem Ipsum",
-        src: "/im-2.webp",
-      },
-    ],
-  },
-
-  testimonialData: {
-    title: "Guest Experience",
-    src: "/testimonial.jpg",
-    testimonials: [
-      {
-        name: "Daniel Parker",
-        text: "Our guests consistently compliment the lobby design. Their pieces weren’t just furniture — they became the statement we were looking for. The entire space now feels more refined, warm, and inviting, and it truly leaves a lasting impression from the moment guests walk in. We couldn’t be happier with how everything turned out.",
-      },
-      {
-        name: "Jennifer Clarke",
-        text: "We needed furniture that could handle high guest turnover while still looking refined. DLMS provided pieces that are both durable and visually appealing.",
-      },
-      {
-        name: "Daniel Roberts",
-        text: "The entire process was professional and well-organized. From design approvals to final installation, everything was handled efficiently.",
-      },
-      {
-        name: "Andrew Collins",
-        text: "Every room turned out exactly as we envisioned. The consistency in finish and build quality across all units was impressive.",
-      },
-      {
-        name: "Sophie Tremblay",
-        text: "DLMS helped us refresh our interiors with modern, well-crafted furniture. Guest feedback since the upgrade has been very positive.",
-      },
-      {
-        name: "Ryan Patel",
-        text: "They met our renovation timelines without compromising on quality. The final result looks polished and built to last.",
-      },
-    ],
-  },
-};
-
+import { Booking, Cleartrip, Makemytrip, Tripadvisor } from "@/utils/icons";
+import {
+  Coffee,
+  ElectronicSafe,
+  MiniBar,
+  PlungePool,
+  Spa,
+  Television,
+} from "@/utils/roomAmenitiesIcon";
 
 export const corbettLandingData = {
   bannerData: {
-    title:
-      "<i>Rooted in Nature</i><br/><i>Refined in Luxury</i>",
-    subtitle:
-      "Inspired by Corbett National Park, a luxury retreat in the heart of Kumaon",
-    location: "Ramnagar, Uttarakhand",
-    rating: {
-      google: "4.5/5",
-      booking: "9.5/10",
-      makemytrip: "9.7/10",
-      agoda: "9.6/10",
+    video: {
+      src: "/bnr.webp",
+      poster: "/bnr.webp",
     },
-    cta: {
-      label: "Book Now",
-      href: "#booking",
-    },
+  },
+  partners: {
+    cards: [
+      {
+        title: "4.9/5",
+        src: "/partners/tripadvisor.png",
+        icon: <Tripadvisor />,
+      },
+      {
+        title: "9.2/10",
+        src: "/partners/booking.png",
+        icon: <Booking />,
+      },
+      {
+        title: "4.6/5",
+        src: "/partners/makemytrip.png",
+        icon: <Makemytrip />,
+      },
+      {
+        title: "4.5/5",
+        src: "/partners/cleartrip.png",
+        icon: <Cleartrip />,
+      },
+    ],
   },
 
   aboutData: {
+    logo: "/logo2.png",
     title: "<i>Who We Are</i>",
     description: [
-      "Nestled in the foothills of Kumaon, <b>Corbett The Grand</b> draws inspiration from the scale and spirit of Corbett National Park. Founded in 2016, the resort reflects deep respect for the region’s culture, landscape, and ecological heritage.",
-      "Spread across <b>20+ acres</b> of landscaped gardens, paddy fields, and mango & lychee orchards, the resort features over <b>150 plush cottages and rooms</b>, where understated luxury meets nature, purpose, and timeless serenity.",
+      "Nestled in the foothills of Kumaon, Corbett The Grand draws inspiration from the scale and spirit of Corbett National Park. Founded in 2016, our resort reflects a deep respect for the region’s culture, landscape, and ecological heritage.",
+      "Set across 20+ acres of landscaped gardens, paddy fields, and mango and lychee orchards, the resort offers over 150 plush cottages and rooms — where understated luxury meets nature, purpose, and timeless serenity.",
     ],
     cta: {
       label: "Book Now",
@@ -204,62 +58,84 @@ export const corbettLandingData = {
     subtitle: "<i>Where Comfort Meets Luxury</i>",
     rooms: [
       {
+        images: [
+          "/superior/IMG-20251205-WA0161.webp",
+          "/superior/IMG-20251205-WA0165.webp",
+          "/superior/IMG-20251205-WA0185.webp",
+          "/superior/IMG-20251205-WA0189.webp",
+          "/superior/IMG-20251205-WA0223.webp",
+        ],
         name: "Superior Rooms",
         size: "480 sq. ft.",
         description:
-          "Elegant interiors paired with airy outdoor sit-outs, offering complete privacy amid rustic surroundings — a serene retreat after a jungle safari.",
+          "Our Classic Cottages offer unmatched luxury with private open spaces that blend elegant interiors with airy outdoor sit-outs. Thoughtfully designed for complete privacy, each 480 sq. ft. cottage is set amidst rustic surroundings, creating a serene retreat after a jungle safari.",
         amenities: [
-          "Tea/Coffee Maker",
-          "Plunge Pool",
-          "Spa",
-          "Television",
-          "Mini Bar",
-          "Electronic Safe",
+          { name: "Tea/Coffee Maker", icon: <Coffee /> },
+          { name: "Plunge Pool", icon: <PlungePool /> },
+          { name: "Spa", icon: <Spa /> },
+          { name: "Television", icon: <Television /> },
+          { name: "Mini Bar", icon: <MiniBar /> },
+          { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
         cta: { label: "Book Now", href: "#booking" },
       },
       {
+        images: [
+          "/classic/DSC_9214.webp",
+          "/classic/DSC_9219.webp",
+          "/classic/DSC_9221.webp",
+          "/classic/DSC_9223.webp",
+          "/classic/DSC_9228.webp",
+          "/classic/DSC_9236.webp",
+          "/classic/DSC_9244.webp",
+          "/classic/DSC_9248.webp",
+        ],
         name: "Classic Cottages",
         size: "480 sq. ft.",
         description:
-          "Plush interiors with private open sit-outs create a seamless indoor–outdoor experience. Ideal for unwinding or enjoying curated candlelight dinners.",
+          "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, the 480 sq. ft. cottages are set amid rustic surroundings—perfect for unwinding after a jungle safari or enjoying a romantic poolside candlelight dinner curated by our butlers.",
         amenities: [
-          "Tea/Coffee Maker",
-          "Plunge Pool",
-          "Spa",
-          "Television",
-          "Mini Bar",
-          "Electronic Safe",
+          { name: "Tea/Coffee Maker", icon: <Coffee /> },
+          { name: "Plunge Pool", icon: <PlungePool /> },
+          { name: "Spa", icon: <Spa /> },
+          { name: "Television", icon: <Television /> },
+          { name: "Mini Bar", icon: <MiniBar /> },
+          { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
         cta: { label: "Book Now", href: "#booking" },
       },
+      // {
+      //   images: [""],
+      //   name: "Premium Cottages",
+      //   size: "480 sq. ft.",
+      //   description:
+      //     "Our Classic Cottages blend refined interiors with private open sit-outs, creating a seamless indoor–outdoor retreat. Spread across 480 sq. ft. and thoughtfully spaced for complete privacy, they offer rustic charm, serene open spaces, and the perfect setting to unwind after a jungle safari or enjoy a romantic poolside candlelight dinner curated by our butlers.",
+      //   amenities: [
+      //     { name: "Tea/Coffee Maker", icon: <Coffee /> },
+      //     { name: "Plunge Pool", icon: <PlungePool /> },
+      //     { name: "Spa", icon: <Spa /> },
+      //     { name: "Television", icon: <Television /> },
+      //     { name: "Mini Bar", icon: <MiniBar /> },
+      //     { name: "Electronic Safe", icon: <ElectronicSafe /> },
+      //   ],
+      //   cta: { label: "Book Now", href: "#booking" },
+      // },
       {
-        name: "Premium Cottages",
-        size: "480 sq. ft.",
-        description:
-          "Thoughtfully spaced cottages offering rustic charm, serene open spaces, and refined interiors for complete privacy and comfort.",
-        amenities: [
-          "Tea/Coffee Maker",
-          "Plunge Pool",
-          "Spa",
-          "Television",
-          "Mini Bar",
-          "Electronic Safe",
+        images: [
+          "/Plunge/pool.png",
+          "/Plunge/Plunge.jpeg",
         ],
-        cta: { label: "Book Now", href: "#booking" },
-      },
-      {
         name: "Plunge Pool Cottages",
         size: "700 sq. ft.",
         description:
-          "Luxury 1-bedroom villas with private plunge pools, exclusive gardens, valet service, mood lighting, and seamless indoor–outdoor living.",
+          "Our Luxury 1-Bedroom Villas offer 700 sq. ft. of exclusive space, designed for complete privacy and effortless indulgence with in-room check-in and personalized hospitality. Each villa features premium furnishings, a private sit-out, plunge pool, exclusive gardens, valet service, mood lighting, and king-size comforts. Seamlessly blending indoors and outdoors, the villas invite you to unwind amid starlit skies, jungle sounds, and tranquil forest views.",
         amenities: [
-          "Tea/Coffee Maker",
-          "Private Plunge Pool",
-          "Spa",
-          "Television",
-          "Mini Bar",
-          "Electronic Safe",
+          { name: "Tea/Coffee Maker", icon: <Coffee /> },
+          { name: "Plunge Pool", icon: <PlungePool /> },
+          { name: "Spa", icon: <Spa /> },
+          { name: "Television", icon: <Television /> },
+          { name: "Mini Bar", icon: <MiniBar /> },
+          { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
         cta: { label: "Book Now", href: "#booking" },
       },
@@ -267,12 +143,59 @@ export const corbettLandingData = {
   },
 
   facilitiesData: {
-    title: "<i>Thoughtfully Curated Facilities</i>",
+    title: "<i>Corbett The Grand facilities</i>",
+    subTitle: "<i>Thoughtfully Curated Facilities</i>",
     facilities: [
-      "Party Lawns",
-      "Discotheque",
-      "Outdoor Kids Zone",
+      {
+        alt: "Spa",
+        src: "/facilities/spa_f.jpg",
+      },
+      {
+        alt: "Discotheque",
+        src: "/facilities/discotheq_f.jpg",
+      },
+      {
+        alt: "Adventure Activities",
+        src: "/facilities/Adventure_f.jpg",
+      },
+      {
+        alt: "Boating",
+        src: "/facilities/boting_f.jpg",
+      },
+      {
+        alt: "Jacuzzi",
+        src: "/facilities/jacuzzi_f.jpg",
+      },
+      {
+        alt: "Outdoor Kids Zone",
+        src: "/facilities/outdoor_f.jpg",
+      },
+      {
+        alt: "Rain Dance",
+        src: "/facilities/raindance_f.jpg",
+      },
+      {
+        alt: "Indoor Kid Play Zone",
+        src: "/facilities/indoor_f.jpg",
+      },
+      {
+        alt: "Party Lawns",
+        src: "/facilities/parrtylawn_f.jpg",
+      },
+      {
+        alt: "Conference Hall",
+        src: "/facilities/confarncehall_f.jpg",
+      },
+      {
+        alt: "Mini Theatre",
+        src: "/facilities/minitheater_f.jpg",
+      },
+      {
+        alt: "Swimming Pool",
+        src: "/facilities/swimming_f.jpg",
+      },
     ],
+
     cta: {
       label: "Book Now",
       href: "#booking",
@@ -281,12 +204,35 @@ export const corbettLandingData = {
 
   testimonialData: {
     title: "<i>Guest Experiences</i>",
+    src: "/testimonial.jpg",
+    cta: {
+      label: "Book Now",
+      href: "#booking",
+    },
     testimonials: [
       {
         name: "Nidhi",
         location: "New Delhi",
-        text:
-          "Our stay at Corbett The Grand was truly delightful. Exceptional hospitality, delicious food, and a serene location surrounded by greenery. An ideal place to unwind with family.",
+        text: "Our stay at Corbett The Grand was truly delightful! The hospitality was exceptional — every staff member went above and beyond to make us feel comfortable and welcomed. The food was delicious with great variety, and every meal felt freshly prepared with care. The location is perfect — surrounded by serene greenery and scenic views that instantly make you feel relaxed. It’s an ideal place to unwind with family while enjoying comfort, nature and warm service. Highly recommended!",
+        image: "images/testi-img2.jpg",
+      },
+      {
+        name: "Ashish",
+        location: "Noida",
+        text: "I had a wonderful stay in the cottage room! The property is beautifully maintained, with lush greenery all around that instantly makes you feel relaxed and connected to nature. The cottage itself was cozy, clean, and well-appointed—perfect for a peaceful getaway. The overall ambiance of the place is serene and luxurious, offering a perfect blend of comfort and natural beauty. Highly recommended for anyone looking to unwind in a green, lavish setting!",
+        image: "images/testi-img3.jpg",
+      },
+      {
+        name: "Himanshu",
+        location: "Meerut",
+        text: "We recently stayed at Corbett The Grand and had an absolutely wonderful experience! The food was exceptionally delicious, offering a variety that pleased every taste bud. Our pool-view room was brilliant, with a perfect blend of comfort and breathtaking scenery. Surrounded by lush greenery, the property is a treat for nature lovers. The kids enjoyed the fun activities, while the discotheque added a lively touch to our evenings. Truly a perfect getaway for families!",
+        image: "images/testi-img4.jpg",
+      },
+      {
+        name: "Namrata",
+        location: "Gurugram",
+        text: "We had a great stay and amazing arrangements for my daughter’s wedding. The team coordinated the events with such considerable number of guests with such spirit. Thanks for their hospitality.",
+        image: "images/testi-img1.jpg",
       },
     ],
   },

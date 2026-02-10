@@ -1,15 +1,13 @@
 import { contact } from "@/utils/constent";
-import {
-  FillCallIcon,
-  FillFaceBookIcon,
-  FillInstaIcon,
-  FillLocationIcon,
-  FillMailIcon,
-} from "@/utils/icons";
+import { FillCallIcon, FillLocationIcon, FillMailIcon } from "@/utils/icons";
 
 interface FooterData {
   logo: string;
   description: string;
+  cta: {
+    label: string;
+    href: string;
+  };
   lists: {
     title?: string;
     links: {
@@ -24,12 +22,16 @@ interface FooterData {
 }
 
 export const footerData: FooterData = {
-  logo: "/logo.png",
+  logo: "/footer_logo.png",
   description:
-    "DLMS delivers AI-driven, end-to-end luxury furnishings that optimize design, materials, and execution, engineered for beauty, durability, and performance at scale.",
+    "Inspired by Corbett National Park, Corbett The Grand is a luxury retreat rooted in Kumaon’s culture, set amid paddy fields and orchards.",
+  cta: {
+    label: "Book Now",
+    href: "#",
+  },
   lists: [
     {
-      title: "Office Details",
+      title: "Contact US",
       links: [
         {
           icon: <FillLocationIcon />,
@@ -41,8 +43,8 @@ export const footerData: FooterData = {
           icon: <FillCallIcon />,
           label: contact.phone[0],
           href: "tel:" + contact.phone[0],
-          // label2: contact.phone[1],
-          // href2: "tel:" + contact.phone[1],
+          label2: contact.phone[1],
+          href2: "tel:" + contact.phone[1],
         },
 
         {

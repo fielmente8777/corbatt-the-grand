@@ -1,12 +1,11 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
-// import { contact } from "@/utils/constent";
-// import Image from "next/image";
-// import LinkButton from "../buttons/LinkButton";
-// import { footerData } from "./footerdata";
-// import Form1 from "../forms/Form1";
-import { Container } from "../sectionComponants";
 import { usePathname } from "next/navigation";
+import { Container } from "../sectionComponants";
+import { footerData } from "./footerdata";
+import LinkButton from "../buttons/LinkButton";
+import LazyLoadedMap from "../map/LazyLoadedMap";
 
 const Footer = () => {
   const pathName = usePathname();
@@ -14,37 +13,42 @@ const Footer = () => {
     return null;
   }
 
-  // const data = footerData;
   return (
-    <footer className="max_screen_width bg-secondary">
-      {/* <Container>
-        <div className="grid md:py-12 py-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-4">
-          <div className=" flex flex-col gap-3">
+    <footer className="max_screen_width bg-[#184267]">
+      <Container>
+        <div className="grid md:py-14 py-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
+          <div className=" flex flex-col gap-6">
             <div
               className={`relative 
-                  w-full aspect-[4/1.9] md:max-w-45`}
+                  w-full aspect-4/1 md:aspect-[4/1.4] md:max-w-65`}
             >
               <Image
-                src={data.logo}
+                src={footerData.logo}
                 alt="logo"
                 fill
                 sizes="100%"
                 className="object-contain"
               />
             </div>
-            <p className="text-white max-md:text-center">{data.description}</p>
+            <p className="text-white max-md:text-center">
+              {footerData.description}
+            </p>
+            <LinkButton
+              href={footerData.cta.href}
+              label={footerData.cta.label}
+              className="w-fit text-white rounded-full max-md:mx-auto"
+            />
           </div>
-          {data.lists.map((list, index) => (
+          {footerData.lists.map((list, index) => (
             <div
               className={`${index === 1 ? "lg:w-fit lg:ml-auto" : ""} flex flex-col gap-4 md:gap-6`}
               key={index}
             >
-              <div className="md:space-y-4 space-y-2">
-                <h2 className="md:text-5xl text-white font-eb  text-3xl">
-                  {list.title}
-                </h2>
-                <div className="w-28 h-0.5 bg-primary" />
-              </div>
+              <h2
+                className="md:text-5xl uppercase text-white font-primary text-3xl"
+                dangerouslySetInnerHTML={{ __html: list.title ?? "" }}
+              />
+
               <ul className={`flex flex-col gap-2`}>
                 {list.links.map((item, suIndex) => (
                   <li
@@ -61,7 +65,7 @@ const Footer = () => {
                       {item.icon}
                       <span className="sr-only">{item.label}</span>
                     </span>
-                    {item.title && (
+                    {/* {item.title && (
                       <span
                         className={`${
                           index === 1
@@ -71,7 +75,7 @@ const Footer = () => {
                       >
                         {item.title}
                       </span>
-                    )}
+                    )} */}
                     <Link
                       target="_blank"
                       rel="noopener noreferrer"
@@ -112,29 +116,32 @@ const Footer = () => {
               </ul>
             </div>
           ))}
-          <div className="flex flex-col gap-4 md:gap-6">
-            <div className="md:space-y-4 space-y-2">
-              <h2 className="md:text-5xl text-white font-eb text-3xl">
-                Contact Us
-              </h2>
-              <div className="w-28 h-0.5 bg-primary" />
-            </div>
-            <Form1 />
+          <div className="w-full md:rounded-3xl rounded-xl overflow-hidden max-md:aspect-4/3">
+            <LazyLoadedMap src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d100729.01329684124!2d79.133263!3d29.32892!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390a6cc76e0718f7%3A0xc7e15c013bd3ea2!2sCorbett%20The%20Grand!5e1!3m2!1sen!2sin!4v1770714086529!5m2!1sen!2sin" />
           </div>
         </div>
       </Container>
-      <div className="bg-primary h-0.5 w-full max_width" /> */}
+      <div className="bg-white h-0.5 w-full max_width" />
       <Container className="py-4 flex max-md:flex-col items-center gap-3.5 justify-between">
         <div className="md:flex max-md:space-x-2 text-center flex-wrap items-center justify-center gap-2 text-white md:text-lg">
           {" "}
           <span className="text-white">
-            © {new Date().getFullYear()} DLMS Furnishings
+            © {new Date().getFullYear()} Corbett The Grand
           </span>
           <span className="md:block hidden">|</span>
           <span className="text-white">All Rights Reserved</span>
           {/* <span className="md:block hidden">|</span> */}
         </div>
-        <p className="text-white!">Crafted with care by <Link href="https://www.fielmente.com/" className="font-bold" target="_blank">Fielmente</Link></p>
+        <p className="text-white!">
+          Crafted with care by{" "}
+          <Link
+            href="https://www.fielmente.com/"
+            className="font-bold"
+            target="_blank"
+          >
+            Fielmente
+          </Link>
+        </p>
       </Container>
     </footer>
   );

@@ -1,7 +1,7 @@
 "use client";
 import { getDateInputLimits } from "@/hooks/getDateInputLimits";
 import { contact, countries } from "@/utils/constent";
-import { FillMail, FillMessage, FillPhoneIcon, UserIcon } from "@/utils/icons";
+import { ArrowUpIcons, UserIcon, FillMail, FillPhoneIcon } from "@/utils/icons";
 import axios from "axios";
 import { ChangeEvent, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
@@ -13,7 +13,7 @@ interface formProps {
   rounded?: boolean;
 }
 
-const Form1: React.FC<formProps> = ({
+const Form2: React.FC<formProps> = ({
   setOpen,
   gridView = false,
   rounded = false,
@@ -159,7 +159,7 @@ const Form1: React.FC<formProps> = ({
           Description: `Check-in ${formData?.checkIn}, Check-out: ${formData?.checkOut},`,
           check_in: `${formData?.checkIn}`,
           check_out: `${formData?.checkOut}`,
-          created_from: "website",
+          created_from: "landing-page",
         },
         {
           headers: {
@@ -192,7 +192,7 @@ const Form1: React.FC<formProps> = ({
         if (setOpen) {
           setOpen(false);
         }
-        window.open("/marketing-pages/thank-you", "_blank");
+        window.open("/thank-you", "_blank");
       } else {
         alert(data.message || "Something went wrong!");
       }
@@ -207,54 +207,59 @@ const Form1: React.FC<formProps> = ({
   return (
     <form
       onSubmit={handleFormSubmit}
-      className={`flex flex-col gap-4 w-full bg-secondary`}
+      className={`grid ${
+        !gridView ? "md:grid-cols-10" : "gap-2 bg-transparent"
+      } grid-cols-2 max-md:gap-4 max-md:divide-y  md:divide-x divide-[#E0E0E0]`}
       ref={formRef}
     >
       {/* Full Name Field */}
       <div
-        className={`w-full flex gap-4 items-center `}
+        className={`col-span-2 relative h-full flex flex-col md:px-4 ${
+          rounded && "lg:rounded-l-full"
+        } bg-white max-md:py-4`}
       >
-        <label
+        {/* <label
           htmlFor="fullName"
-          className="text-sm max-md:py-3 text-dark uppercase"
+          className="text-sm max-md:py-3 text-dark "
         >
+          Full Name
+        </label> */}
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          aria-label="Full Name*"
+          placeholder="Full Name"
+          onChange={handleInputChange}
+          value={formData.fullName}
+          className="outline-none  w-full h-full bg-transparent text-base text-dark  placeholder:text-[#9C9C9C]"
+        />
+        <span className="md:right-2 right-0 absolute md:bottom-4">
           <UserIcon />
-        </label>
-        <div className="border border-white py-3 flex items-center gap-2 w-full">
-          <input
-            id="fullName"
-            type="text"
-            name="fullName"
-            aria-label="Full Name*"
-            placeholder="Full Name*"
-            onChange={handleInputChange}
-            value={formData.fullName}
-            className="outline-none  w-full text-white px-2 placeholder:text-white"
-          />
-          {error.fullName && (
-            <span className="text-red-500 text-xs px-1 w-full">
-              {error.fullName}
-            </span>
-          )}
-        </div>
+        </span>
+        {error.fullName && (
+          <span className="text-red-500 text-xs px-1 w-full">
+            {error.fullName}
+          </span>
+        )}
       </div>
 
       {/* Phone Number Field */}
-      <div className={`w-full flex gap-4 items-center`}>
-        <label
+      <div className={`col-span-2 w-full flex flex-col md:px-4 bg-white max-md:py-2.5`}>
+        {/* <label
           htmlFor="PhoneNumber"
-          className="text-sm max-md:py-3 text-dark uppercase"
+          className="text-sm max-md:py-3 text-dark "
         >
-          <FillPhoneIcon />
-        </label>
-        <div className=" relative  w-full border border-white py-3 flex items-center gap-2">
+          Phone Number
+        </label> */}
+        <div className="flex relative items-center w-full h-full ">
           <select
             aria-label="Country Code"
             id="countryCode"
             name="countryCode"
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className={`text-white uppercase focus:outline-none w-full bg-transparent`}
+            className={`text-dark  placeholder:text-[#9C9C9C] focus:outline-none w-full bg-transparent`}
             style={{ width: `${countryCode.length * 2}ch` }}
           >
             {countries.map((country, index) => (
@@ -273,62 +278,107 @@ const Form1: React.FC<formProps> = ({
             type="tel"
             name="PhoneNumber"
             aria-label="Phone Number*"
-            placeholder="Contact No.*"
+            placeholder="Phone Number*"
             onChange={handleInputChange}
             value={formData.PhoneNumber}
-            className="ps-1 outline-none w-full text-white placeholder:text-white"
+            className=" ps-1 outline-none no-spinner appearance-auto  w-full h-full text-base text-dark placeholder:text-[#9C9C9C] bg-transparent"
           />
-          {error.PhoneNumber && (
-            <span className="text-red-500 text-xs px-1 w-full">
-              {error.PhoneNumber}
-            </span>
-          )}
+          <span className="absolute md:-right-2 right-0 md:bottom-4">
+            <FillPhoneIcon />
+          </span>
         </div>
+        {error.PhoneNumber && (
+          <span className="text-red-500 text-xs px-1 w-full">
+            {error.PhoneNumber}
+          </span>
+        )}
       </div>
 
       {/* Email Field */}
-      <div className={`w-full flex gap-4 items-center`}>
-        <label
+      <div
+        className={`col-span-2 relative h-full md:px-4 flex flex-col justify-center bg-white max-md:py-2`}
+      >
+        {/* <label
           htmlFor="EmailId"
-          className="text-sm max-md:py-3 text-dark uppercase"
+          className="text-sm max-md:py-3 text-dark "
         >
-          <FillMail />
-        </label>
-        <div className="border border-white py-3 flex items-center gap-2 w-full">
+          Email Id
+        </label> */}
+
+        <div className="flex items-center justify-between">
           <input
             type="text"
             name="EmailId"
             aria-label="Email Id*"
-            placeholder="Email*"
+            placeholder="Email Id*"
             onChange={handleInputChange}
             value={formData.EmailId}
-            className="outline-none w-full placeholder:text-white text-white px-2"
+            className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
           />
-          {error.EmailId && (
-            <span className="text-red-500 text-xs w-full ml-auto">
-              {error.EmailId}
-            </span>
-          )}
+          <span className="">
+            <FillMail />
+          </span>
         </div>
+        {error.EmailId && (
+          <span className="text-red-500 text-xs px-1 w-full">
+            {error.EmailId}
+          </span>
+        )}
       </div>
-      
+
+      {/* Date Picker Field */}
+      <div className={`col-span-2 flex flex-col md:px-4 bg-white relative max-md:py-4`}>
+        {/* <label
+          htmlFor="checkIn"
+          className="text-sm max-md:py-3 text-dark "
+        >
+          Check In & Check Out
+        </label> */}
+        <DatePicker
+          selected={startDate}
+          onChange={handleDateChange}
+          selectsStart
+          selectsRange
+          startDate={startDate}
+          endDate={endDate}
+          minDate={new Date(min || Date.now())}
+          placeholderText="Select Date"
+          className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+          wrapperClassName="w-full h-full !flex items-center"
+        />
+        <div className="absolute md:right-2 right-0 md:bottom-4 pointer-events-none">
+          <CalenderIcon />
+        </div>
+        {(error.checkIn || error.checkOut) && (
+          <span className="text-red-500 text-xs px-1 w-full">
+            {error.checkIn || error.checkOut}
+          </span>
+        )}
+      </div>
+
       {/* Submit Button */}
-      <div className="flex items-center gap-4 justify-center">
-        <span>
-          <FillMessage />
-        </span>
+      <div
+        className={`h-full col-span-2 max-md:col-span-2 md:px-2 ${
+          rounded && "lg:rounded-r-full overflow-hidden"
+        } ${gridView && "col-span-2"} flex items-center bg-white`}
+      >
         <button
-          type={isSubmitting ? "button" : "submit"}
+          type="submit"
           aria-label="Book Now"
-          className="text-center bg-primary py-4 rounded-full w-full text-secondary hover:bg-primary/95 duration-300 transition-all ease-in-out capitalize"
+          className="text-center bg-primary py-3 w-full h-full text-dark border font-medium md:rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize"
           disabled={isSubmitting}
         >
           {isSubmitting ? (
-            <span className="border-t-2 border-white w-6 h-6 rounded-full animate-spin mx-auto block" />
+            <span className="border-t-2 border-dark w-6 h-6 rounded-full animate-spin mx-auto block" />
           ) : submitSuccess ? (
             "Thank You!"
           ) : (
-            <span className="  justify-center gap-2">Submit</span>
+            <span className="flex items-center justify-between px-4">
+              Book Now
+              <span>
+                <ArrowUpIcons />
+              </span>
+            </span>
           )}
         </button>
       </div>
@@ -336,4 +386,19 @@ const Form1: React.FC<formProps> = ({
   );
 };
 
-export default Form1;
+export default Form2;
+
+export const CalenderIcon = () => (
+  <svg
+    width={24}
+    height={24}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M2 19C2 20.7 3.3 22 5 22H19C20.7 22 22 20.7 22 19V11H2V19ZM19 4H17V3C17 2.4 16.6 2 16 2C15.4 2 15 2.4 15 3V4H9V3C9 2.4 8.6 2 8 2C7.4 2 7 2.4 7 3V4H5C3.3 4 2 5.3 2 7V9H22V7C22 5.3 20.7 4 19 4Z"
+      fill="#1F1F1F"
+    />
+  </svg>
+);

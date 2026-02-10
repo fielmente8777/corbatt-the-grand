@@ -3,22 +3,27 @@ import Whatsapp from "@/components/ContactButton/WhatsApp";
 import { WebProvider } from "@/context-api/WebContext";
 import { contact } from "@/utils/constent";
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { Rozha_One, Poppins } from "next/font/google";
 import "./globals.css";
 import "./style.scss";
 import NavBar from "@/components/navbar/NavBar";
 import Footer from "@/components/footer/Footer";
 
-const dmsans = DM_Sans({
+const rozha = Rozha_One({
   subsets: ["latin"],
-  variable: "--font-dmsans",
+  variable: "--font-rozha",
+  weight: ["400"],
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "DLMS Furnishings | AI-Powered Hospitality Furniture Solutions",
-  description:
-    "AI-powered hospitality furnishing solutions delivering custom sofas, beds, and contract furniture. End-to-end sourcing, manufacturing, and global installation by DLMS Furnishings.",
+  title: "",
+  description: "",
 };
 
 export default function RootLayout({
@@ -46,7 +51,7 @@ export default function RootLayout({
         {/* <!-- End Google Tag Manager - - > */}
       </head>
       <body
-        className={`${dmsans.variable}  antialiased`}
+        className={`${rozha.variable} ${poppins.variable} antialiased`}
         suppressHydrationWarning={true}
       >
         {/* <!-- Google Tag Manager (noscript) --> */}

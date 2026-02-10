@@ -1,5 +1,5 @@
 import { contact } from "@/utils/constent";
-import { FillCallIcon } from "@/utils/icons";
+import { FillCallIcon, FillLocationIcon } from "@/utils/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "../sectionComponants";
@@ -7,21 +7,22 @@ import { Container } from "../sectionComponants";
 const NavBar = () => {
   return (
     <header className="bg-white max_screen_width py-4">
-      <Container className="flex items-center justify-between">
-        <div>
+      <Container className="flex items-center justify-between w-full">
+        <p className="inline-flex items-center gap-3 max-md:hidden">
+          <FillLocationIcon />
           Ramnagar, Uttarakhand
-        </div>
-        <div className="md:w-43 w-31 relative aspect-2/1">
+        </p>
+        <div className="md:w-43 w-40 relative aspect-[4/1.6]">
           <Image src="/logo.png" alt="Logo" fill className="object-contain" />
         </div>
+
         <Link
           target="_blank"
           rel="noopener noreferrer"
-          href={`tel:${contact}`}
-          className="w-fit bg-primary border-2 border-secondary flex items-center gap-2 text-secondary text-lg md:px-8 md:py-3 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
+          href={`tel:${contact.phone[0]}`}
+          className="w-fit bg-primary  border border-secondary flex items-center gap-2 text-secondary text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
         >
-          <span className="max-md:hidden font-bold">Inquire Now</span>
-          {/* <IoCall size={25} /> */}
+          <span className="max-md:hidden">Book Now</span>
           <span className="max-md:hidden">
             <ArrowIcon />
           </span>

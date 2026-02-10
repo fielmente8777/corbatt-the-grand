@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { AboutUsTypes } from "@/@types/type";
 import { Container } from "@/components/sectionComponants";
 import SwiperCarousel from "@/components/sliders/SwiperCarousel";
@@ -11,9 +11,34 @@ interface PartnerProps {
 
 const Partners: React.FC<PartnerProps> = ({ partners }) => {
   return (
-    <div className="mt-10 space-y-10 bg-white">
-      <Container>
-        <div className="demo">
+    <div className="mt-10">
+      <Container className="space-y-6">
+        <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" />
+        <div className="md:grid hidden grid-cols-4 gap-18 items-center w-full">
+          {partners?.map((item, index) => (
+            <div
+              key={index}
+              className="flex items-center justify-center gap-4 w-full"
+            >
+              <div className="w-fit">{item.icon}</div>
+              <div className="w-full">
+                <h3 className="text-2xl text-primary pUltralight">
+                  {item?.title}
+                </h3>
+                <div className="relative w-full aspect-[4/1.2]">
+                  <Image
+                    src={item?.src}
+                    alt={item?.title}
+                    className="object-contain"
+                    sizes="100%"
+                    fill
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="demo md:hidden block">
           <SwiperCarousel
             data={partners || []}
             speed={5000}
@@ -34,23 +59,31 @@ const Partners: React.FC<PartnerProps> = ({ partners }) => {
               },
             }}
             renderSlide={(item, index) => (
-              <div key={index} className="flex flex-col items-center justify-center">
-                <h3 className="text-[2.5rem] text-primary pUltralight">{item?.title}</h3>
-                <div className="relative w-full aspect-[4/1.2]">
-                  <Image
-                    src={item?.src}
-                    alt={item?.title}
-                    className="object-contain p-2 rounded-lg"
-                    sizes="100%"
-                    fill
-                  />
+              <div
+                key={index}
+                className="flex items-center justify-center gap-4 w-full"
+              >
+                <div className="w-fit">{item.icon}</div>
+                <div className="w-full">
+                  <h3 className="text-2xl text-primary pUltralight">
+                    {item?.title}
+                  </h3>
+                  <div className="relative w-full aspect-[4/1.2]">
+                    <Image
+                      src={item?.src}
+                      alt={item?.title}
+                      className="object-contain"
+                      sizes="100%"
+                      fill
+                    />
+                  </div>
                 </div>
               </div>
             )}
           />
         </div>
+        <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" />
       </Container>
-
     </div>
   );
 };

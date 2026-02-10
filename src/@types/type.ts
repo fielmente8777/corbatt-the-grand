@@ -1,25 +1,22 @@
-export interface AboutDataType {
-  title: string;
-  description: string[];
-  images: string[];
-  link: {
-    href: string;
-    label: string;
-  };
-}
+import { JSX } from "react";
 
-export interface OurClientProps {
+export interface RoomsTypes {
   title: string;
   subtitle: string;
-  description: string;
-  sectors: {
-    title: string[];
-    src: string;
+  rooms: {
+    images: string[];
+    name: string;
+    size: string;
+    description: string;
+    amenities: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+    cta: {
+      label: string;
+      href: string;
+    };
   }[];
-  link: {
-    href: string;
-    label: string;
-  };
 }
 
 export interface TestimonialsDataType {
@@ -29,20 +26,30 @@ export interface TestimonialsDataType {
     name: string;
     text: string;
   }[];
+   cta: {
+    label: string;
+    href: string;
+}
 }
 
 export interface AboutUsTypes {
-  src: string;
-  title: string;
-  subtitle: string;
-  description: string;
   cards: {
     title: string;
     src: string;
-  }[];
-  blogs: {
-    src: string;
-    href: string;
+    icon: JSX.Element;
   }[];
 }
 
+
+export interface FacilitiesTypes {
+    title: string;
+    subTitle: string;
+    facilities: {
+        alt: string;
+        src: string;
+    }[];
+    cta: {
+        label: string;
+        href: string;
+    };
+}

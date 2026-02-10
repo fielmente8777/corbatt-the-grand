@@ -1,27 +1,31 @@
-import Banner from "@/components/Banner/Banner";
-import { landingPageData } from "./components/LandingPageData";
+import VideoBanner from "@/components/Banner/VideoBanner";
+import Form2 from "@/components/forms/Form2";
+import {
+  Container,
+  SectionWithContainer,
+} from "@/components/sectionComponants";
+import Facilities from "./components/Facilities";
+import { corbettLandingData } from "./components/LandingPageData";
+import Partners from "./components/Partners";
+import Rooms from "./components/Rooms";
 import Testimonials from "./components/Testimonials";
 import WhoWeAre from "./components/whoWeAre";
-import OnlinePlatforms from "./components/OnlinePlatforms";
 
 export default function Home() {
   return (
     <main className="bg-background">
-      {/* <Banner {...landingPageData.bannerData} /> */}
-      <WhoWeAre />
+      <VideoBanner {...corbettLandingData.bannerData} />
+      <SectionWithContainer containerClassName="border border-primary md:rounded-4xl">
+        <div className="md:rounded-full md:shadow-xl md:py-3 bg-white">
+          <Form2 rounded />
+        </div>
+      </SectionWithContainer>
 
-
-      <OnlinePlatforms {...landingPageData.onlinePlatforms} />
-      {/* <AboutSection {...landingPageData.aboutData} /> */}
-      {/* <OurClient {...landingPageData.clientsData} /> */}
-      {/* <SlidingTitle titles={landingPageData.title} /> */}
-      {/* <WhyPartner {...landingPageData.whyPartnerData} /> */}
-      {/* <AiSolution {...landingPageData.aiSolutionData} /> */}
-      {/* <Milestone {...landingPageData.milestoneData} /> */}
-      {/* <OurTeam {...landingPageData.teamData} /> */}
-      <Testimonials {...landingPageData.testimonialData} />
+      <WhoWeAre {...corbettLandingData.aboutData} />
+      <Partners partners={corbettLandingData.partners.cards} />
+      <Rooms {...corbettLandingData.roomsData} />
+      <Facilities {...corbettLandingData.facilitiesData} />
+      <Testimonials {...corbettLandingData.testimonialData} />
     </main>
   );
 }
-
-// https://www.figma.com/design/ojbgVWIJOMdZ75iiUiJ38w/Corbett-The-Grand?node-id=1-3&t=MxpSOLc1rAeZrX4W-0

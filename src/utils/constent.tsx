@@ -1,19 +1,21 @@
-export const enCodeText = encodeURIComponent(`Hello DLMS Furnishings,  
-I’m exploring furnishing solutions for a hospitality project and would like to learn more about your AI-powered, end-to-end services including design, sourcing, and installation.  
-Please connect me with your team.  
-Thanks.
+export const enCodeText = encodeURIComponent(`
+Hello 
+I’m planning a family vacation at Corbett The Grand.  
+Kindly share details on room options, amenities, and availability for my travel dates.  
+Looking forward to your response.
 `);
 export const contact = {
-  email: "Lorem ipsum@123.com",
-  phone: ["+1 xxx xxxx xxx",],
-  address: "Lorem ipsum dolor sit amet consectetur",
-  addressLink: "",
+  email: "reservation@corbettthegrand.com",
+  phone: ["+91 89589 88800", "+91 98710 10068"],
+  address:
+    "Vill. Santoshpur Choi, Near Hanuman Dham, Ramnagar – 244715, Uttarakhand, India",
+  addressLink: "https://maps.app.goo.gl/eSeveDWiLKiwjzhh8",
   socialMedia: {
     facebook: "https://www.facebook.com/",
     instagram: "https://instagram.com/",
     linkedin: "https://www.linkedin.com/",
   },
-  WhatsappCta: `https://wa.me/+1xxxxxxxxxx?text=${enCodeText}`,
+  WhatsappCta: `https://wa.me/+918958988800?text=${enCodeText}`,
   formDomain: "test-multi",
 };
 
