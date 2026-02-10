@@ -6,8 +6,11 @@ import { Container } from "../sectionComponants";
 
 const NavBar = () => {
   return (
-    <header className="bg-secondary max_screen_width py-4">
+    <header className="bg-white max_screen_width py-4">
       <Container className="flex items-center justify-between">
+        <div>
+          Ramnagar, Uttarakhand
+        </div>
         <div className="md:w-43 w-31 relative aspect-2/1">
           <Image src="/logo.png" alt="Logo" fill className="object-contain" />
         </div>
@@ -15,9 +18,9 @@ const NavBar = () => {
           target="_blank"
           rel="noopener noreferrer"
           href={`tel:${contact}`}
-          className="w-fit bg-primary flex items-center gap-2 text-secondary text-lg md:px-8 md:py-3 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
+          className="w-fit bg-primary border-2 border-secondary flex items-center gap-2 text-secondary text-lg md:px-8 md:py-3 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
         >
-          <span className="max-md:hidden">Inquire Now</span>
+          <span className="max-md:hidden font-bold">Inquire Now</span>
           {/* <IoCall size={25} /> */}
           <span className="max-md:hidden">
             <ArrowIcon />

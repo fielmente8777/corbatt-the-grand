@@ -1,4 +1,4 @@
-import { CountriesIcon, CustomMadeIcon, ProjectIcon } from "@/utils/icons";
+import { CountriesIcon, CustomMadeIcon, FillLinkedinIcon, ProjectIcon } from "@/utils/icons";
 
 export const landingPageData = {
   bannerData: {
@@ -21,6 +21,32 @@ export const landingPageData = {
       href: "#",
       label: "Contact Us",
     },
+  },
+
+  onlinePlatforms: {
+    title: "HIGHEST RATINGS ON ONLINE PLATFORMS",
+    cards: [
+      {
+        icon: <FillLinkedinIcon />,
+        partnerName: "TripAdvisor",
+        ratings: "4.9/5",
+      },
+      {
+        icon: <FillLinkedinIcon />,
+        partnerName: "Booking.com",
+        ratings: "7.5/10",
+      },
+      {
+        icon: <FillLinkedinIcon />,
+        partnerName: "Hotels.com",
+        ratings: "8.4/10",
+      },
+      {
+        icon: <FillLinkedinIcon />,
+        partnerName: "Expedia",
+        ratings: "8.4/10",
+      },
+    ],
   },
 
   clientsData: {
@@ -110,8 +136,8 @@ export const landingPageData = {
   },
 
   testimonialData: {
-    title: "Client <b>Testimonials</b>",
-    src: "/im-1.webp",
+    title: "Guest Experience",
+    src: "/testimonial.jpg",
     testimonials: [
       {
         name: "Daniel Parker",
