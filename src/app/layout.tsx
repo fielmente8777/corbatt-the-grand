@@ -22,8 +22,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "",
-  description: "",
+  title: "Corbett The Grand | Luxury Resort in Ramnagar, Uttarakhand",
+  description: "Experience luxury at Corbett The Grand, a premium resort in Ramnagar, Uttarakhand. Plush cottages, spa, weddings & nature-inspired stays near Corbett.",
 };
 
 export default function RootLayout({

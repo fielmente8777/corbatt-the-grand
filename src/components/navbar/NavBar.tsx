@@ -1,18 +1,22 @@
+"use client";
 import { contact } from "@/utils/constent";
 import { FillCallIcon, FillLocationIcon } from "@/utils/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "../sectionComponants";
+import { usePathname } from "next/navigation";
 
 const NavBar = () => {
+  const pathname = usePathname();
+  if (pathname === "/thank-you/") return null;
   return (
     <header className="bg-white max_screen_width py-4">
       <Container className="flex items-center justify-between w-full">
-        <p className="inline-flex items-center gap-3 max-md:hidden">
+        <p className="inline-flex items-center gap-1 max-md:hidden">
           <FillLocationIcon />
           Ramnagar, Uttarakhand
         </p>
-        <div className="md:w-43 w-40 relative aspect-[4/1.6]">
+        <div className="md:w-43 w-40 relative aspect-[4/1.8] md:-ml-12">
           <Image src="/logo.png" alt="Logo" fill className="object-contain" />
         </div>
 

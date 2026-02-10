@@ -11,7 +11,7 @@ import {
 export const corbettLandingData = {
   bannerData: {
     video: {
-      src: "/bnr.webp",
+      src: "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Property+Full+Video+(1).mp4",
       poster: "/bnr.webp",
     },
   },

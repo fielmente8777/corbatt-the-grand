@@ -365,7 +365,7 @@ const Form2: React.FC<formProps> = ({
         <button
           type="submit"
           aria-label="Book Now"
-          className="text-center bg-primary py-3 w-full h-full text-dark border font-medium md:rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize"
+          className="text-center bg-primary py-3 w-full h-full text-dark border font-medium rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize"
           disabled={isSubmitting}
         >
           {isSubmitting ? (

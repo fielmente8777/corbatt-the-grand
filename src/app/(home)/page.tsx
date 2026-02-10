@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main className="bg-background">
       <VideoBanner {...corbettLandingData.bannerData} />
-      <SectionWithContainer containerClassName="border border-primary md:rounded-4xl">
+      <SectionWithContainer containerClassName="md:border border-primary md:rounded-4xl">
         <div className="md:rounded-full md:shadow-xl md:py-3 bg-white">
           <Form2 rounded />
         </div>

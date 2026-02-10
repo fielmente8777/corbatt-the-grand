@@ -133,7 +133,7 @@ const Footer = () => {
           {/* <span className="md:block hidden">|</span> */}
         </div>
         <p className="text-white!">
-          Crafted with care by{" "}
+          Powered by{" "}
           <Link
             href="https://www.fielmente.com/"
             className="font-bold"

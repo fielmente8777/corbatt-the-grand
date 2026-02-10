@@ -7,7 +7,7 @@ const page = () => {
     <main className="flex justify-center items-center h-dvh">
       <SectionWithContainer>
         <div className="grid md:grid-cols-2 gap-6 items-center">
-          <div className="relative max-w-96 w-full aspect-square bg-secondary">
+          <div className="relative max-w-96 w-full aspect-square">
             <Image
               src={"/logo.png"}
               alt="Logo"
