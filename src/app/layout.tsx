@@ -85,6 +85,8 @@ export default function RootLayout({
 </Script>
 <Script
   src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js"
+  strategy="afterInteractive"
+/>
     </html>
   );
 }
