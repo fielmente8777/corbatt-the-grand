@@ -165,7 +165,7 @@ const Form2: React.FC<formProps> = ({
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
       if (data.Status) {
@@ -216,7 +216,7 @@ const Form2: React.FC<formProps> = ({
       <div
         className={`col-span-2 relative h-full flex flex-col md:px-4 ${
           rounded && "lg:rounded-l-full"
-        } bg-white max-md:py-4`}
+        } bg-white max-md:py-4 justify-center`}
       >
         {/* <label
           htmlFor="fullName"
@@ -224,19 +224,21 @@ const Form2: React.FC<formProps> = ({
         >
           Full Name
         </label> */}
-        <input
-          id="fullName"
-          type="text"
-          name="fullName"
-          aria-label="Full Name*"
-          placeholder="Full Name"
-          onChange={handleInputChange}
-          value={formData.fullName}
-          className="outline-none  w-full h-full bg-transparent text-base text-dark  placeholder:text-[#9C9C9C]"
-        />
-        <span className="md:right-2 right-0 absolute md:bottom-4">
-          <UserIcon />
-        </span>
+        <div className="flex items-center w-full">
+          <input
+            id="fullName"
+            type="text"
+            name="fullName"
+            aria-label="Full Name*"
+            placeholder="Full Name"
+            onChange={handleInputChange}
+            value={formData.fullName}
+            className="outline-none  w-full h-full bg-transparent text-base text-dark  placeholder:text-[#9C9C9C]"
+          />
+          <span className="">
+            <UserIcon />
+          </span>
+        </div>
         {error.fullName && (
           <span className="text-red-500 text-xs px-1 w-full">
             {error.fullName}
@@ -245,14 +247,16 @@ const Form2: React.FC<formProps> = ({
       </div>
 
       {/* Phone Number Field */}
-      <div className={`col-span-2 w-full flex flex-col md:px-4 bg-white max-md:py-2.5`}>
+      <div
+        className={`col-span-2 w-full flex flex-col justify-center md:px-4 bg-white max-md:py-2.5`}
+      >
         {/* <label
           htmlFor="PhoneNumber"
           className="text-sm max-md:py-3 text-dark "
         >
           Phone Number
         </label> */}
-        <div className="flex relative items-center w-full h-full ">
+        <div className="flex items-center ">
           <select
             aria-label="Country Code"
             id="countryCode"
@@ -283,7 +287,7 @@ const Form2: React.FC<formProps> = ({
             value={formData.PhoneNumber}
             className=" ps-1 outline-none no-spinner appearance-auto  w-full h-full text-base text-dark placeholder:text-[#9C9C9C] bg-transparent"
           />
-          <span className="absolute md:-right-2 right-0 md:bottom-4">
+          <span>
             <FillPhoneIcon />
           </span>
         </div>
@@ -327,27 +331,31 @@ const Form2: React.FC<formProps> = ({
       </div>
 
       {/* Date Picker Field */}
-      <div className={`col-span-2 flex flex-col md:px-4 bg-white relative max-md:py-4`}>
+      <div
+        className={`col-span-2 flex flex-col md:px-4 bg-white justify-center max-md:py-4`}
+      >
         {/* <label
           htmlFor="checkIn"
           className="text-sm max-md:py-3 text-dark "
         >
           Check In & Check Out
         </label> */}
-        <DatePicker
-          selected={startDate}
-          onChange={handleDateChange}
-          selectsStart
-          selectsRange
-          startDate={startDate}
-          endDate={endDate}
-          minDate={new Date(min || Date.now())}
-          placeholderText="Select Date"
-          className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
-          wrapperClassName="w-full h-full !flex items-center"
-        />
-        <div className="absolute md:right-2 right-0 md:bottom-4 pointer-events-none">
-          <CalenderIcon />
+        <div className="flex items-center justify-between">
+          <DatePicker
+            selected={startDate}
+            onChange={handleDateChange}
+            selectsStart
+            selectsRange
+            startDate={startDate}
+            endDate={endDate}
+            minDate={new Date(min || Date.now())}
+            placeholderText="Select Date"
+            className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+            wrapperClassName="w-full h-full !flex items-center"
+          />
+          <span>
+            <CalenderIcon />
+          </span>
         </div>
         {(error.checkIn || error.checkOut) && (
           <span className="text-red-500 text-xs px-1 w-full">
@@ -365,7 +373,7 @@ const Form2: React.FC<formProps> = ({
         <button
           type="submit"
           aria-label="Book Now"
-          className="text-center bg-primary py-3 w-full h-full text-dark border font-medium rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize"
+          className="text-center bg-primary py-2 w-full h-full text-dark border font-medium rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize"
           disabled={isSubmitting}
         >
           {isSubmitting ? (

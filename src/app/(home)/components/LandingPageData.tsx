@@ -68,7 +68,7 @@ export const corbettLandingData = {
         name: "Superior Rooms",
         size: "480 sq. ft.",
         description:
-          "Our Classic Cottages offer unmatched luxury with private open spaces that blend elegant interiors with airy outdoor sit-outs. Thoughtfully designed for complete privacy, each 480 sq. ft. cottage is set amidst rustic surroundings, creating a serene retreat after a jungle safari.",
+          "Our Superior Rooms offer a refined blend of contemporary comfort and natural serenity, featuring spacious interiors with private balconies that overlook lush garden landscapes. Thoughtfully designed for relaxation and functionality, these 390 sq. ft. rooms provide a calm retreat—ideal for unwinding after a day of exploration or enjoying quiet moments immersed in nature’s tranquility.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
           { name: "Plunge Pool", icon: <PlungePool /> },
@@ -93,7 +93,7 @@ export const corbettLandingData = {
         name: "Classic Cottages",
         size: "480 sq. ft.",
         description:
-          "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, the 480 sq. ft. cottages are set amid rustic surroundings—perfect for unwinding after a jungle safari or enjoying a romantic poolside candlelight dinner curated by our butlers.",
+          "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, the cottages are set amid rustic surroundings—perfect for unwinding after a jungle safari or enjoying a romantic candlelight evening curated by our attentive butlers.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
           { name: "Plunge Pool", icon: <PlungePool /> },
@@ -104,31 +104,33 @@ export const corbettLandingData = {
         ],
         cta: { label: "Book Now", href: "#booking" },
       },
-      // {
-      //   images: [""],
-      //   name: "Premium Cottages",
-      //   size: "480 sq. ft.",
-      //   description:
-      //     "Our Classic Cottages blend refined interiors with private open sit-outs, creating a seamless indoor–outdoor retreat. Spread across 480 sq. ft. and thoughtfully spaced for complete privacy, they offer rustic charm, serene open spaces, and the perfect setting to unwind after a jungle safari or enjoy a romantic poolside candlelight dinner curated by our butlers.",
-      //   amenities: [
-      //     { name: "Tea/Coffee Maker", icon: <Coffee /> },
-      //     { name: "Plunge Pool", icon: <PlungePool /> },
-      //     { name: "Spa", icon: <Spa /> },
-      //     { name: "Television", icon: <Television /> },
-      //     { name: "Mini Bar", icon: <MiniBar /> },
-      //     { name: "Electronic Safe", icon: <ElectronicSafe /> },
-      //   ],
-      //   cta: { label: "Book Now", href: "#booking" },
-      // },
       {
         images: [
-          "/Plunge/pool.png",
-          "/Plunge/Plunge.jpeg",
+          "/premium-cottages/Classic-Cottage.webp",
+          "/premium-cottages/Classic-Cottage-2.webp",
+          "/premium-cottages/Classic-Cottage-3.webp",
+          "/premium-cottages/Classic-Cottage-4.webp",
         ],
+        name: "Premium Cottages",
+        size: "480 sq. ft.",
+        description:
+          "Our Premium Cottages elevate the stay experience with expansive interiors and uninterrupted pool-facing views, creating a vibrant yet indulgent ambiance. Designed with sophisticated furnishings and refined detailing, these spacious retreats are ideal for guests seeking upscale comfort—whether lounging by the pool or enjoying relaxed evenings in a stylish, resort-inspired setting.",
+        amenities: [
+          { name: "Tea/Coffee Maker", icon: <Coffee /> },
+          { name: "Plunge Pool", icon: <PlungePool /> },
+          { name: "Spa", icon: <Spa /> },
+          { name: "Television", icon: <Television /> },
+          { name: "Mini Bar", icon: <MiniBar /> },
+          { name: "Electronic Safe", icon: <ElectronicSafe /> },
+        ],
+        cta: { label: "Book Now", href: "#booking" },
+      },
+      {
+        images: ["/Plunge/pool.png", "/Plunge/Plunge.jpeg"],
         name: "Plunge Pool Cottages",
         size: "700 sq. ft.",
         description:
-          "Our Luxury 1-Bedroom Villas offer 700 sq. ft. of exclusive space, designed for complete privacy and effortless indulgence with in-room check-in and personalized hospitality. Each villa features premium furnishings, a private sit-out, plunge pool, exclusive gardens, valet service, mood lighting, and king-size comforts. Seamlessly blending indoors and outdoors, the villas invite you to unwind amid starlit skies, jungle sounds, and tranquil forest views.",
+          "Our Plunge Pool Cottages redefine luxury and seclusion, offering standalone accommodations with a private plunge pool and exclusive sun deck. Designed for intimate escapes, these 470 sq. ft. cottages combine spacious, high-end interiors with complete privacy—perfect for honeymooners and couples seeking a serene, personalized retreat immersed in nature.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
           { name: "Plunge Pool", icon: <PlungePool /> },
