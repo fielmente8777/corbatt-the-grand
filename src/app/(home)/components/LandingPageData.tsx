@@ -1,3 +1,4 @@
+import { contact } from "@/utils/constent";
 import { Booking, Cleartrip, Makemytrip, Tripadvisor } from "@/utils/icons";
 import {
   Coffee,
@@ -49,7 +50,7 @@ export const corbettLandingData = {
     ],
     cta: {
       label: "Book Now",
-      href: "#booking",
+      href: contact.WhatsappCta,
     },
   },
 
@@ -77,7 +78,7 @@ export const corbettLandingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: "#booking" },
+        cta: { label: "Book Now", href: contact.WhatsappCta },
       },
       {
         images: [
@@ -102,7 +103,7 @@ export const corbettLandingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: "#booking" },
+        cta: { label: "Book Now", href: contact.WhatsappCta },
       },
       {
         images: [
@@ -123,7 +124,7 @@ export const corbettLandingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: "#booking" },
+        cta: { label: "Book Now", href: contact.WhatsappCta },
       },
       {
         images: ["/Plunge/pool.png", "/Plunge/Plunge.jpeg"],
@@ -139,7 +140,7 @@ export const corbettLandingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: "#booking" },
+        cta: { label: "Book Now", href: contact.WhatsappCta },
       },
     ],
   },
@@ -200,7 +201,7 @@ export const corbettLandingData = {
 
     cta: {
       label: "Book Now",
-      href: "#booking",
+      href: contact.WhatsappCta,
     },
   },
 
@@ -209,7 +210,7 @@ export const corbettLandingData = {
     src: "/testimonial.jpg",
     cta: {
       label: "Book Now",
-      href: "#booking",
+      href: contact.WhatsappCta,
     },
     testimonials: [
       {

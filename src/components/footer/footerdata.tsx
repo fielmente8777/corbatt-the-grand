@@ -27,7 +27,7 @@ export const footerData: FooterData = {
     "Inspired by Corbett National Park, Corbett The Grand is a luxury retreat rooted in Kumaon’s culture, set amid paddy fields and orchards.",
   cta: {
     label: "Book Now",
-    href: "#",
+    href: contact.WhatsappCta,
   },
   lists: [
     {

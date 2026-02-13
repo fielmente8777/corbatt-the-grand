@@ -224,7 +224,10 @@ const Form2: React.FC<formProps> = ({
         >
           Full Name
         </label> */}
-        <div className="flex items-center w-full">
+        <div className="flex items-center w-full gap-1.5">
+          <span className="">
+            <UserIcon />
+          </span>
           <input
             id="fullName"
             type="text"
@@ -235,9 +238,6 @@ const Form2: React.FC<formProps> = ({
             value={formData.fullName}
             className="outline-none  w-full h-full bg-transparent text-base text-dark  placeholder:text-[#9C9C9C]"
           />
-          <span className="">
-            <UserIcon />
-          </span>
         </div>
         {error.fullName && (
           <span className="text-red-500 text-xs px-1 w-full">
@@ -256,7 +256,10 @@ const Form2: React.FC<formProps> = ({
         >
           Phone Number
         </label> */}
-        <div className="flex items-center ">
+        <div className="flex items-center gap-1.5">
+          <span>
+            <FillPhoneIcon />
+          </span>
           <select
             aria-label="Country Code"
             id="countryCode"
@@ -287,9 +290,6 @@ const Form2: React.FC<formProps> = ({
             value={formData.PhoneNumber}
             className=" ps-1 outline-none no-spinner appearance-auto  w-full h-full text-base text-dark placeholder:text-[#9C9C9C] bg-transparent"
           />
-          <span>
-            <FillPhoneIcon />
-          </span>
         </div>
         {error.PhoneNumber && (
           <span className="text-red-500 text-xs px-1 w-full">
@@ -309,7 +309,10 @@ const Form2: React.FC<formProps> = ({
           Email Id
         </label> */}
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between  gap-1.5">
+          <span className="">
+            <FillMail />
+          </span>
           <input
             type="text"
             name="EmailId"
@@ -319,9 +322,6 @@ const Form2: React.FC<formProps> = ({
             value={formData.EmailId}
             className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
           />
-          <span className="">
-            <FillMail />
-          </span>
         </div>
         {error.EmailId && (
           <span className="text-red-500 text-xs px-1 w-full">
@@ -340,7 +340,10 @@ const Form2: React.FC<formProps> = ({
         >
           Check In & Check Out
         </label> */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-1.5">
+          <span>
+            <CalenderIcon />
+          </span>
           <DatePicker
             selected={startDate}
             onChange={handleDateChange}
@@ -353,9 +356,6 @@ const Form2: React.FC<formProps> = ({
             className="outline-none  w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
             wrapperClassName="w-full h-full !flex items-center"
           />
-          <span>
-            <CalenderIcon />
-          </span>
         </div>
         {(error.checkIn || error.checkOut) && (
           <span className="text-red-500 text-xs px-1 w-full">
