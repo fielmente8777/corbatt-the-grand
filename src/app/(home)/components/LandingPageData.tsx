@@ -94,7 +94,7 @@ export const corbettLandingData = {
         name: "Classic Cottages",
         size: "480 sq. ft.",
         description:
-          "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, the cottages are set amid rustic surroundings—perfect for unwinding after a jungle safari or enjoying a romantic candlelight evening curated by our attentive butlers.",
+          "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs overlooking serene garden views, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, these cottages are nestled amid rustic surroundings and lush greenery—perfect for unwinding after a jungle safari or enjoying a romantic candlelight evening curated by our butlers",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
           { name: "Plunge Pool", icon: <PlungePool /> },
