@@ -24,7 +24,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Corbett The Grand | Luxury Resort in Ramnagar, Uttarakhand",
-  description: "Experience luxury at Corbett The Grand, a premium resort in Ramnagar, Uttarakhand. Plush cottages, spa, weddings & nature-inspired stays near Corbett.",
+  description:
+    "Experience luxury at Corbett The Grand, a premium resort in Ramnagar, Uttarakhand. Plush cottages, spa, weddings & nature-inspired stays near Corbett.",
 };
 
 export default function RootLayout({
@@ -36,7 +37,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* <!-- Google Tag Manager --> */}
-     ]<Script
+        <Script
           id="google-tag-manager"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
@@ -48,7 +49,7 @@ export default function RootLayout({
           })(window,document,'script','dataLayer','GTM-KM848WKK');
           `,
           }}
-        /> 
+        />
         {/* <!-- End Google Tag Manager - - > */}
       </head>
       <body
@@ -63,7 +64,7 @@ export default function RootLayout({
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
-        </noscript> 
+        </noscript>
         {/* <!-- End Google Tag Manager (noscript) - - >  */}
 
         <WebProvider>
@@ -75,18 +76,18 @@ export default function RootLayout({
         </WebProvider>
       </body>
       {/* <!-- Eazbot Script (Next.js) --> */}
-<Script id="chatbot-config" strategy="afterInteractive">
-  { `
-    window.eazbotConfig = {
-       ndid: "a012ef6d-452e-4512-a3f1-ceb87f356bba",
-       hid: "26723586",
-    };
-  ` }
-</Script>
-<Script
-  src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js"
-  strategy="afterInteractive"
-/>
+      <Script id="chatbot-config" strategy="afterInteractive">
+        {`
+          window.eazbotConfig = {
+            ndid: "a012ef6d-452e-4512-a3f1-ceb87f356bba",
+            hid: "26723586",
+          };
+        `}
+      </Script>
+      <Script
+        src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
