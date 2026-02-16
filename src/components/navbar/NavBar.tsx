@@ -24,7 +24,7 @@ const NavBar = () => {
           target="_blank"
           rel="noopener noreferrer"
           href={contact.WhatsappCta}
-          className="w-fit bg-primary  border border-secondary md:flex hidden items-center gap-2 text-secondary text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
+          className="w-fit bg-primary uppercase border border-secondary md:flex hidden items-center gap-2 text-secondary text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
         >
           <span className="max-md:hidden">Book Now</span>
           <ArrowIcon />
