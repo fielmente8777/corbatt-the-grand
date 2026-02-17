@@ -1,11 +1,11 @@
 import LinkButton from "@/components/buttons/LinkButton";
 import { SectionWithContainer } from "@/components/sectionComponants";
 import { SectionHeading } from "@/components/typography";
-import Image from "next/image";
+import { LazyLoadedVideo } from "@/components/Video";
 
 interface AboutWeddingProps {
   title: string;
-  images: string[];
+  images: (string | undefined)[];
   description: string;
   cta: {
     label: string;
@@ -19,18 +19,22 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
   description,
   cta,
 }) => {
+  // filter video type is present
   return (
     <SectionWithContainer containerClassName="md:space-y-16 space-y-8">
       <SectionHeading title={title} textCenter line logo />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 gap-4">
-        {images.map((image, index) => (
-          <div key={index} className="relative w-full aspect-[4/4.6]">
-            <Image src={image} alt={image} fill className="object-cover" />
+        {images?.map((src, index) => (
+          <div key={index} className="relative w-full aspect-[4/5.6]">
+            {/* <Image src={image} alt={image} fill className="object-cover" /> */}
+            {src && (
+              <LazyLoadedVideo src={src} loop autoPlay muted controls={false} />
+            )}
           </div>
         ))}
       </div>
-      <p className="text-center">{description}</p>
+      <p className="text-center max-w-7xl mx-auto">{description}</p>
       <LinkButton
         href={cta.href}
         label={cta.label}
