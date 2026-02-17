@@ -22,7 +22,6 @@ export const corbettWeddingData = {
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/IMG_6925.MOV",
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Wedding-Video.mp4",
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Haldi-Reel-Corbett-grand.mp4",
-      ,
     ],
     description:
       "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with a 100 room accommodation, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
