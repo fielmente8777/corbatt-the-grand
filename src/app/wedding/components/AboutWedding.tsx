@@ -26,7 +26,7 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 gap-4">
         {images?.map((src, index) => (
-          <div key={index} className="relative w-full aspect-[4/5.6]">
+          <div key={index} className="relative w-full aspect-[4/6.4]">
             {/* <Image src={image} alt={image} fill className="object-cover" /> */}
             {src && (
               <LazyLoadedVideo src={src} loop autoPlay muted controls={false} />

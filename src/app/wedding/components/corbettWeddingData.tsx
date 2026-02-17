@@ -20,7 +20,7 @@ export const corbettWeddingData = {
     title: "<i>Grand Weddings at Corbett The Grand</i>",
     images: [
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/IMG_6925.MOV",
-      "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Reel-02.mp4",
+      "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Wedding-Video.mp4",
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Haldi-Reel-Corbett-grand.mp4",
       ,
     ],

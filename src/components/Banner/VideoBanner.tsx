@@ -8,7 +8,7 @@ interface BannerProps {
 }
 const VideoBanner: React.FC<BannerProps> = ({ video: { src, poster } }) => {
   return (
-    <section className="max_screen_width  md:aspect-[4/1.85] aspect-auto relative overflow-hidden">
+    <section className="max_screen_width  md:aspect-[4/2] aspect-auto relative overflow-hidden">
       <LazyLoadedVideo
         src={src}
         poster={poster}
