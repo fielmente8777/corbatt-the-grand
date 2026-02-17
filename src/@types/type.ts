@@ -26,10 +26,10 @@ export interface TestimonialsDataType {
     name: string;
     text: string;
   }[];
-   cta: {
+  cta: {
     label: string;
     href: string;
-}
+  };
 }
 
 export interface AboutUsTypes {
@@ -40,16 +40,38 @@ export interface AboutUsTypes {
   }[];
 }
 
-
 export interface FacilitiesTypes {
+  title: string;
+  subTitle: string;
+  facilities: {
+    alt: string;
+    src: string;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+}
+
+export interface GalleryTypes {
+  title: string;
+  subtitle: string;
+  description: string[];
+  images: string[];
+  cta: {
+    label: string;
+    href: string;
+  };
+}
+
+export interface WeddingServicesTypes {
     title: string;
-    subTitle: string;
-    facilities: {
-        alt: string;
-        src: string;
-    }[];
     cta: {
         label: string;
         href: string;
     };
+    facilities: {
+        alt: string;
+        src: string;
+    }[];
 }
