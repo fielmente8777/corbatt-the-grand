@@ -8,6 +8,7 @@ import Gallery from "./components/Gallery";
 import WeddingServices from "./components/WeddingServices";
 import { Metadata } from "next";
 
+
 export const metadata: Metadata = {
   title:
     "Luxury Destination Weddings in Jim Corbett | Corbett The Grand, Ramnagar",
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
       "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 100 luxury rooms, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
   },
 };
+
 
 export default function WeddingPage() {
   return (
