@@ -65,17 +65,7 @@ const Footer = () => {
                       {item.icon}
                       <span className="sr-only">{item.label}</span>
                     </span>
-                    {/* {item.title && (
-                      <span
-                        className={`${
-                          index === 1
-                            ? "text-white font-aboreto text-2xl my-auto"
-                            : "md:text-lg text-white inline-block"
-                        }`}
-                      >
-                        {item.title}
-                      </span>
-                    )} */}
+                  
                     <Link
                       target="_blank"
                       rel="noopener noreferrer"
@@ -98,7 +88,7 @@ const Footer = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         href={item.href2}
-                        className="flex gap-2 max-md:ml-7"
+                        className="flex gap-2"
                       >
                         <span
                           className={`${
