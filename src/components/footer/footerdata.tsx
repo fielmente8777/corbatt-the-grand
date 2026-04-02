@@ -53,6 +53,12 @@ export const footerData: FooterData = {
           label: contact.email,
           href: "mailto:" + contact.email,
         },
+        {
+          title: "Email: ",
+          icon: <FillMailIcon />,
+          label: contact.email2,
+          href: "mailto:" + contact.email2,
+        },
       ],
     },
   ],
