@@ -6,7 +6,10 @@ Looking forward to your response.
 `);
 export const contact = {
   email: "reservation@corbettthegrand.com",
-  phone: ["+91 89589 88800", "+91 98710 10068"],
+  email2: "ashwani@corbettthegrand.com",
+  phone: ["+91 89589 88800", 
+          // "+91 98710 10068"
+         ],
   address:
     "Vill. Santoshpur Choi, Near Hanuman Dham, Ramnagar – 244715, Uttarakhand, India",
   addressLink: "https://maps.app.goo.gl/eSeveDWiLKiwjzhh8",
