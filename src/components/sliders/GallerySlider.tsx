@@ -53,17 +53,17 @@ const GallerySlider: React.FC<GallerySliderProps> = ({ images }) => {
             <div className="w-full relative aspect-[4/2.5]">
               <Image src={src} alt="image" fill className="object-cover" />
             </div>
-            {/* <h3 className="text-center mt-4 text-secondary text-2xl moul tracking-wider">
+            {/* <h3 className="text-center mt-4 text-primary text-2xl moul tracking-wider">
               {card.alt}
             </h3> */}
           </div>
         )}
       />
       <div className="flex items-center justify-center gap-2 mt-6">
-        <button className="w-10 aspect-square text-white bg-primary rounded-full flex items-center justify-center cafe-prev">
+        <button className="w-10 aspect-square text-white bg-secondary rounded-full flex items-center justify-center cafe-prev">
           <BtnPrev />
         </button>
-        <button className="w-10 aspect-square text-white bg-primary rounded-full flex items-center justify-center cafe-next">
+        <button className="w-10 aspect-square text-white bg-secondary rounded-full flex items-center justify-center cafe-next">
           <BtnNext />
         </button>
       </div>

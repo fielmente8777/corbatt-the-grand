@@ -65,13 +65,55 @@ export interface GalleryTypes {
 }
 
 export interface WeddingServicesTypes {
+  title: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  facilities: {
+    alt: string;
+    src: string;
+  }[];
+}
+
+export interface NearbyProps {
+  title: string;
+  description: string;
+  items: {
     title: string;
-    cta: {
-        label: string;
-        href: string;
-    };
-    facilities: {
-        alt: string;
-        src: string;
-    }[];
+    image: string;
+  }[];
+}
+
+export interface introProps {
+  title: string;
+  description: string[];
+  image: string;
+  video: {
+    src: string;
+    poster: string;
+  };
+  link: {
+    label: string;
+    href: string;
+  };
+}
+
+export interface CuratedProps {
+  title: string;
+  description: string[];
+  images: string[];
+  link: {
+    label: string;
+    href: string;
+  };
+}
+
+export interface FaqProps {
+  title: string;
+  img: string;
+  items: {
+    question: string;
+    answer: string;
+  }[];
 }

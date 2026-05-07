@@ -55,20 +55,31 @@
     width: 100%;
     margin-inline: auto;
     padding-inline: 1rem;
+
     @media (min-width: 768px) {
+      /* md */
       max-width: 720px;
-      padding-inline: 1rem;
     }
-    @media (min-width: 992px) {
+
+    @media (min-width: 1024px) {
+      /* lg */
       max-width: 960px;
-      padding-inline: 1rem;
     }
-    @media (min-width: 1200px) {
+
+    @media (min-width: 1280px) {
+      /* xl */
       max-width: 1140px;
-      padding-inline: 1rem;
     }
-    @media (min-width: 1400px) {
-      max-width: 1320px;
+
+    @media (min-width: 1536px) {
+      /* 2xl */
+      max-width: 1390px;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 1920px) {
+      /* 3xl */
+      max-width: 1440px;
       padding-inline: 0;
     }
   }
@@ -132,6 +143,37 @@
     transition: margin-top 0.3s ease-in-out;
     @media (width <= 768px) {
       margin-top: 0 !important;
+    }
+  }
+}
+
+
+.exp-section{
+  position: relative;
+  &::after,
+  &::before{
+    content: '';
+    position: absolute;
+  }
+  &::after{
+    inset: 0;
+    background: var(--background);
+    z-index: -2;
+  }
+  &::before{
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    background: url("/home/BG.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1;
+    @media (max-width: 768px) {
+      width: 100%;
+      height: 60%;
+      opacity: 0.6;
     }
   }
 }

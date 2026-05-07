@@ -16,7 +16,7 @@ const WeddingServices: React.FC<WeddingServicesTypes> = ({
       <LinkButton
         href={cta.href}
         label={cta.label}
-        className="mx-auto text-secondary bg-primary"
+        className="mx-auto text-primary bg-secondary"
       />
     </SectionWithContainer>
   );

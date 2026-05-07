@@ -18,7 +18,7 @@ const page = () => {
 
           <div className="max-w-xl mx-auto">
             <div className="space-y-4 flex flex-col items-center">
-              <h2 className="text-secondary md:text-lg font-semibold">
+              <h2 className="text-primary md:text-lg font-semibold">
                 THANK YOU FOR SUBMITTING
               </h2>
               <h3 className="md:text-4xl text-2xl font-bold text-center">
@@ -30,7 +30,7 @@ const page = () => {
                   href="/"
                   label="Go to Home Page"
                   showSecureBadge={false}
-                  className="bg-white text-secondary flex items-center rounded-full justify-center gap-2 transition-all duration-300 ease-in-out hover:scale-x-105 active:scale-95 hover:shadow-lg capitalize"
+                  className="bg-white text-primary flex items-center rounded-full justify-center gap-2 transition-all duration-300 ease-in-out hover:scale-x-105 active:scale-95 hover:shadow-lg capitalize"
                 />
               </div>
             </div>

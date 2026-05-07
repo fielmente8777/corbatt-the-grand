@@ -58,10 +58,10 @@ const Form2: React.FC<Form2Props> = ({
       <div
         className={`col-span-2 relative h-full flex flex-col md:px-4 ${
           rounded && "lg:rounded-l-full"
-        } bg-white max-md:py-4 justify-center`}
+        }  max-md:py-4 justify-center`}
       >
         <div className="flex items-center w-full gap-1.5">
-          <span>
+          <span className="text-white">
             <UserIcon />
           </span>
           <input
@@ -71,7 +71,7 @@ const Form2: React.FC<Form2Props> = ({
             placeholder="Full Name"
             onChange={handleInputChange}
             value={formData.fullName}
-            className="outline-none w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+            className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
           />
         </div>
         {errors.fullName && (
@@ -83,17 +83,17 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Phone Number Field */}
       <div
-        className={`col-span-2 w-full flex flex-col justify-center md:px-4 bg-white max-md:py-2.5`}
+        className={`col-span-2 w-full flex flex-col justify-center md:px-4  max-md:py-2.5`}
       >
         <div className="flex items-center gap-1.5">
-          <span>
+          <span className="text-white">
             <FillPhoneIcon />
           </span>
           <select
             aria-label="Country Code"
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="text-dark placeholder:text-[#9C9C9C] focus:outline-none w-full bg-transparent"
+            className="text-white placeholder:text-[#9C9C9C] focus:outline-none w-full bg-transparent"
             style={{ width: `${countryCode.length * 2}ch` }}
           >
             {countries.map((country, index) => (
@@ -115,7 +115,7 @@ const Form2: React.FC<Form2Props> = ({
             placeholder="Phone Number*"
             onChange={handleInputChange}
             value={formData.PhoneNumber}
-            className="ps-1 outline-none no-spinner appearance-auto w-full h-full text-base text-dark placeholder:text-[#9C9C9C] bg-transparent"
+            className="ps-1 outline-none no-spinner appearance-auto w-full h-full text-base text-white placeholder:text-[#9C9C9C] bg-transparent"
           />
         </div>
         {errors.PhoneNumber && (
@@ -127,10 +127,10 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Email Field */}
       <div
-        className={`col-span-2 relative h-full md:px-4 flex flex-col justify-center bg-white max-md:py-2`}
+        className={`col-span-2 relative h-full md:px-4 flex flex-col justify-center  max-md:py-2`}
       >
         <div className="flex items-center justify-between gap-1.5">
-          <span>
+          <span className="text-white" >
             <FillMail />
           </span>
           <input
@@ -140,7 +140,7 @@ const Form2: React.FC<Form2Props> = ({
             placeholder="Email Id*"
             onChange={handleInputChange}
             value={formData.EmailId}
-            className="outline-none w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+            className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
           />
         </div>
         {errors.EmailId && (
@@ -152,10 +152,10 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Date Picker Field */}
       <div
-        className={`col-span-2 flex flex-col md:px-4 bg-white justify-center max-md:py-4`}
+        className={`col-span-2 flex flex-col md:px-4 justify-center max-md:py-4`}
       >
         <div className="flex items-center justify-between gap-1.5">
-          <span>
+          <span className="text-white">
             <CalenderIcon />
           </span>
           
@@ -167,7 +167,7 @@ const Form2: React.FC<Form2Props> = ({
               minDate={minSelectableDate}
               placeholderText="Event Date"
               dateFormat="dd/MM/yyyy"
-              className="outline-none w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+              className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
               wrapperClassName="w-full h-full !flex items-center"
             />
           ) : (
@@ -182,7 +182,7 @@ const Form2: React.FC<Form2Props> = ({
               minDate={minSelectableDate}
               placeholderText="Check In - Check Out"
               dateFormat="dd/MM/yyyy"
-              className="outline-none w-full h-full bg-transparent text-base text-dark placeholder:text-[#9C9C9C]"
+              className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
               wrapperClassName="w-full h-full !flex items-center"
             />
           )}
@@ -208,12 +208,12 @@ const Form2: React.FC<Form2Props> = ({
       <div
         className={`h-full col-span-2 max-md:col-span-2 md:px-2 ${
           rounded && "lg:rounded-r-full overflow-hidden"
-        } ${gridView && "col-span-2"} flex items-center bg-white`}
+        } ${gridView && "col-span-2"} flex items-center`}
       >
         <button
           type="submit"
           aria-label="Book Now"
-          className="text-center bg-primary py-2 w-full h-full text-dark border font-medium rounded-full hover:bg-primary duration-300 transition-all ease-in-out capitalize disabled:opacity-50"
+          className="text-center bg-secondary py-2 w-full h-full text-white font-medium rounded-md hover:bg-secondary duration-300 transition-all ease-in-out capitalize disabled:opacity-50"
           disabled={isSubmitting}
         >
           {isSubmitting ? (
@@ -223,7 +223,7 @@ const Form2: React.FC<Form2Props> = ({
           ) : (
             <span className="flex items-center justify-between px-4">
               {singleDate ? "Inquire Now" : "Book Now"}
-              <span>
+              <span className="text-white">
                 <ArrowUpIcons />
               </span>
             </span>
@@ -246,7 +246,7 @@ export const CalenderIcon = () => (
   >
     <path
       d="M2 19C2 20.7 3.3 22 5 22H19C20.7 22 22 20.7 22 19V11H2V19ZM19 4H17V3C17 2.4 16.6 2 16 2C15.4 2 15 2.4 15 3V4H9V3C9 2.4 8.6 2 8 2C7.4 2 7 2.4 7 3V4H5C3.3 4 2 5.3 2 7V9H22V7C22 5.3 20.7 4 19 4Z"
-      fill="#1F1F1F"
+      fill="currentColor"
     />
   </svg>
 );

@@ -1,33 +1,73 @@
 import LinkButton from "@/components/buttons/LinkButton";
 import { SectionWithContainer } from "@/components/sectionComponants";
 import { SectionHeading } from "@/components/typography";
+import { LazyLoadedVideo } from "@/components/Video";
 import Image from "next/image";
 
 interface Props {
-  logo: string;
   title: string;
   description: string[];
-  cta: {
+  image: string;
+  video: {
+    src: string;
+    poster: string;
+  };
+  link: {
     label: string;
     href: string;
   };
 }
-const WhoWeAre: React.FC<Props> = ({ title, description, cta }) => {
+const WhoWeAre: React.FC<Props> = ({
+  title,
+  description,
+  image,
+  video,
+  link,
+}) => {
   return (
-    <SectionWithContainer containerClassName="space-y-8">
-      <SectionHeading title={title} textCenter level={1} line logo />
-      <div className="flex flex-col gap-4 items-center max-w-5xl mx-auto">
-        {description.map((item, index) => (
-          <p className="text-center" key={index}>
-            {item}
-          </p>
-        ))}
-
-        <LinkButton
-          href={cta.href}
-          label={cta.label}
-          className="bg-primary text-secondary w-fit rounded-full gap-6"
-        />
+    <SectionWithContainer>
+      <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] items-center gap-8">
+        <div className="w-full lg:block hidden relative aspect-4/3.25">
+          <div className="relative w-full max-w-[75%] aspect-4/3.5 rounded-3xl overflow-hidden">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              className="object-cover"
+              sizes="100vw"
+            />
+          </div>
+          <div className="absolute bottom-0 right-0 w-full">
+            <div className="max-w-[40%] w-full rounded-3xl border-2 border-white overflow-hidden ml-auto relative aspect-4/6">
+              <LazyLoadedVideo src={video.src} poster={video.poster} muted />
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-6">
+          <SectionHeading title={title} titleClassName="max-lg:text-2xl" />
+          <div className="relative w-full lg:hidden block aspect-4/3.5 rounded-3xl overflow-hidden">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              className="object-cover"
+              sizes="100vw"
+            />
+          </div>
+          {description.map((item, index) => (
+            <p key={index} className="text-light md:text-lg">
+              {item}
+            </p>
+          ))}
+          <div className="lg:hidden block w-full rounded-3xl border-2 border-white overflow-hidden ml-auto relative aspect-4/6">
+            <LazyLoadedVideo src={video.src} poster={video.poster} muted />
+          </div>
+          <LinkButton
+            href={link.href}
+            label={link.label}
+            className="bg-secondary text-white w-fit rounded-full gap-6"
+          />
+        </div>
       </div>
     </SectionWithContainer>
   );

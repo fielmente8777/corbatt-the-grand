@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/footer/footerdata";
 import { contact } from "@/utils/constent";
 import {
   Coffee,
@@ -14,17 +15,24 @@ export const corbettWeddingData = {
       src: "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Property+Full+Video+(1).mp4",
       poster: "/bnr.webp",
     },
+    SocialLinks,
+    actions: [
+      {
+        label: "Call:" + contact.phone[0],
+        href: "tel:" + contact.phone[1] + "",
+      },
+    ],
   },
 
   aboutWedding: {
-    title: "<i>Grand Weddings at Corbett The Grand</i>",
+    title: "Where WEDDINGS Come Alive",
     images: [
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/IMG_6925.MOV",
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Wedding-Video.mp4",
       "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Haldi-Reel-Corbett-grand.mp4",
     ],
     description:
-      "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with a 100 room accommodation, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
+      "Celebrate your love in a setting as beautiful as your story. Book your dream wedding with us today.",
     cta: { label: "Inquire now", href: contact.WhatsappCta },
   },
 
@@ -44,6 +52,22 @@ export const corbettWeddingData = {
       "/gallery/img6.webp",
     ],
     cta: { label: "Inquire now", href: contact.WhatsappCta },
+  },
+
+  introData: {
+    title: "Grand Weddings at Corbett The Grand",
+    description: [
+      "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with a 100 room accommodation, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
+    ],
+    image: "/wedding/intro-1.png",
+    video: {
+      src: "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Haldi-Reel-Corbett-grand.mp4",
+      poster: "/wedding/poster.png",
+    },
+    link: {
+      label: "INQUIRE NOW",
+      href: contact.WhatsappCta,
+    },
   },
 
   weddingServicesData: {
@@ -77,8 +101,29 @@ export const corbettWeddingData = {
     ],
   },
 
+  highlightData: {
+    items: [
+      "150+ plush Cottages and Rooms",
+      "2000 guests seated",
+      "Classic Celebration",
+      "Royal Affair",
+    ],
+  },
+
+  curatedData: {
+    title: "Your Dream Wedding, Perfectly Curated",
+    description: [
+      "Every wedding should be as unique as your love. At Corbett The Grand, personalize every detail with curated packages and enjoy a seamless, all-in-one celebration, from stunning vows to elegant bridal suites.",
+    ],
+    images: ["/wedding/curated-1.png", "/wedding/curated-2.png"],
+    link: {
+      label: "INQUIRE NOW",
+      href: contact.WhatsappCta,
+    },
+  },
+
   roomsData: {
-    title: "<i>The Rooms & Cottages</i>",
+    title: "EXPLORE OUR Rooms & Cottages",
     subtitle: "<i>PREMIUM STAYS FOR YOUR WEDDING GATHERING</i>",
     rooms: [
       {
@@ -164,6 +209,64 @@ export const corbettWeddingData = {
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
         cta: { label: "Book Now", href: contact.WhatsappCta },
+      },
+    ],
+  },
+
+  faqData: {
+    title: "Frequently Asked Questions",
+    img: "/wedding/faq.png",
+    items: [
+      {
+        question:
+          "What types of wedding functions can be hosted at Corbett The Grand?",
+        answer:
+          "We host all wedding-related celebrations including engagements, Mehendi, Sagan, Haldi, weddings, receptions, and post-wedding brunches.",
+      },
+      {
+        question: "What is the guest accommodation capacity?",
+        answer:
+          "Corbett The Grand comfortably accommodates up to 150+ rooms for guests, making it ideal for destination weddings.",
+      },
+      {
+        question: "What is the maximum capacity for wedding events?",
+        answer:
+          "Our venues can host up to 2,000 seated guests for grand celebrations, along with elegant indoor and outdoor options.",
+      },
+      {
+        question: "Do you offer indoor and outdoor wedding venues?",
+        answer:
+          "Yes, we offer pillar-less banquet halls, beautifully landscaped lawns, and gardens for both indoor and outdoor ceremonies.",
+      },
+      {
+        question: "Are customized wedding packages available?",
+        answer:
+          "Absolutely. Our wedding packages are fully customizable to match your theme, preferences, and budget.",
+      },
+      {
+        question: "Do you provide decor and theme planning services?",
+        answer:
+          "Yes, we offer the latest theme-based décor and work closely with professional decorators to bring your vision to life.",
+      },
+      {
+        question: "Is in-house catering available?",
+        answer:
+          "Yes, we offer a wide range of curated menus with multi-cuisine options tailored to your event.",
+      },
+      {
+        question: "Is ample parking available for guests?",
+        answer:
+          "Yes, we provide abundant free parking on site for the convenience of your guests.",
+      },
+      {
+        question: "Do you provide bridal suites?",
+        answer:
+          "Yes, we offer elegant bridal suites with dedicated beauty stations and spacious interiors for pre-ceremony preparations.",
+      },
+      {
+        question: "Can the property be booked exclusively for weddings?",
+        answer:
+          "Exclusive buyouts can be arranged based on availability and event requirements.",
       },
     ],
   },

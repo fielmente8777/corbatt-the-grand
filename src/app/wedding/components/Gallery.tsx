@@ -15,20 +15,20 @@ const Gallery: React.FC<GalleryTypes> = ({
     <SectionWithContainer containerClassName="md:space-y-16 space-y-8" sectionClassName="bg-background2">
       <div className="">
         <p
-          className="text-center text-secondary"
+          className="text-center text-primary"
           dangerouslySetInnerHTML={{ __html: subtitle }}
         />
         <SectionHeading title={title} textCenter line />
       </div>
 
-      <p className="text-center text-secondary max-w-7xl w-full md:text-lg mx-auto">
+      <p className="text-center text-primary max-w-7xl w-full md:text-lg mx-auto">
         {description[0]}
       </p>
       <GallerySlider images={images} />
       <div className="space-y-4">
         {description.slice(1).map((item, index) => (
           <p
-            className="text-center max-w-7xl w-full md:text-lg mx-auto text-secondary"
+            className="text-center max-w-7xl w-full md:text-lg mx-auto text-primary"
             key={index}
           >
             {item}
@@ -38,7 +38,7 @@ const Gallery: React.FC<GalleryTypes> = ({
       <LinkButton
         href={cta.href}
         label={cta.label}
-        className="bg-primary text-secondary mx-auto gap-6"
+        className="bg-secondary text-primary mx-auto gap-6"
       />
     </SectionWithContainer>
   );

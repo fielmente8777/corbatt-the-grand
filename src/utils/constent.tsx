@@ -7,16 +7,32 @@ Looking forward to your response.
 export const contact = {
   email: "reservation@corbettthegrand.com",
   email2: "ashwani@corbettthegrand.com",
-  phone: ["+91 89589 88800", 
-          // "+91 98710 10068"
-         ],
+  phone: [
+    "+91 89589 88800",
+    // "+91 98710 10068"
+  ],
+  contactInfos: {
+    individualStays: {
+      phoneNumbers: ["+91-8958988800", "+91-8958988833"],
+      emails: ["khushal@corbettthegrand.com", "ashwani@corbettthegrand.com"],
+    },
+    corporate: {
+      phoneNumbers: ["+91-9711871016"],
+      emails: ["reservation@corbettthegrand.com", "faheem@corbettthegrand.com"],
+    },
+    wedding: {
+      phoneNumbers: ["+91-8958988810"],
+      emails: ["reservation@corbettthegrand.com", "amit@corbettthegrand.com"],
+    },
+  },
   address:
     "Vill. Santoshpur Choi, Near Hanuman Dham, Ramnagar – 244715, Uttarakhand, India",
   addressLink: "https://maps.app.goo.gl/eSeveDWiLKiwjzhh8",
   socialMedia: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://instagram.com/",
-    linkedin: "https://www.linkedin.com/",
+    facebook: "https://www.facebook.com/corbettthegrand",
+    instagram: "https://www.instagram.com/corbett.the.grand",
+    linkedin: "https://www.linkedin.com",
+    twitter: "https://x.com/corbettgrand",
   },
   WhatsappCta: `https://wa.me/+918958988800?text=${enCodeText}`,
   formDomain: "corbettthegrand",

@@ -24,7 +24,7 @@ const WhyPartner: React.FC<WhyPartnerProps> = ({ title, link, points }) => {
           <LinkButton
             href={link.href}
             label={link.label}
-            className="bg-primary text-secondary w-fit rounded-full max-md:hidden"
+            className="bg-secondary text-primary w-fit rounded-full max-md:hidden"
           />
         </div>
         <div className="grid md:grid-cols-2 grid-cols-1 space-y-3">
@@ -43,7 +43,7 @@ const WhyPartner: React.FC<WhyPartnerProps> = ({ title, link, points }) => {
         <LinkButton
           href={link.href}
           label={link.label}
-          className="bg-primary text-secondary max-md:w-full justify-between rounded-full md:hidden"
+          className="bg-secondary text-primary max-md:w-full justify-between rounded-full md:hidden"
         />
       </div>
     </SectionWithContainer>

@@ -1,7 +1,7 @@
 "use client";
 import { RoomsTypes } from "@/@types/type";
 import Image from "next/image";
-import { FreeMode, Navigation } from "swiper/modules";
+import { Autoplay, FreeMode, Navigation } from "swiper/modules";
 import LinkButton from "../buttons/LinkButton";
 import SwiperCarousel from "../sliders/SwiperCarousel";
 
@@ -14,9 +14,11 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
   index,
 }) => {
   return (
-    <div className="w-full grid md:grid-cols-6 grid-cols-1 gap-6 items-center">
+    <div className="w-full flex flex-col">
+      {/* <div className="w-full grid md:grid-cols-6 grid-cols-1 gap-6 items-center"> */}
       <div
-        className={`md:col-span-4 ${index % 2 === 0 ? "" : "md:order-2"} room-card`}
+        className={` room-card`}
+        // className={`md:col-span-4 ${index % 2 === 0 ? "" : "md:order-2"} room-card`}
       >
         <SwiperCarousel
           data={images}
@@ -38,24 +40,21 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
                 src={src}
                 alt="Image"
                 fill
-                className="object-cover rounded-2xl"
+                className="object-cover rounded-t-2xl"
               />
             </div>
           )}
         />
       </div>
       <div
-        className={`md:col-span-2 flex flex-col gap-6 ${index % 2 === 0 ? "" : "md:order-1"}`}
+        className={`flex flex-col gap-6 border-b border-x border-secondary rounded-b-2xl p-6`}
+        // className={`md:col-span-2 flex flex-col gap-6 ${index % 2 === 0 ? "" : "md:order-1"}`}
       >
-        <div className="flex items-center gap-1">
-          <div className="w-2.5 md:h-8 h-6 bg-primary" />
-          <h3 className="text-2xl md:text-3xl font-primary uppercase text-dark">
-            {name}
-          </h3>
-        </div>
-        <p className="md:text-[1.063rem] text-light">{description}</p>
-        <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
-          {amenities.map((amenity, index) => (
+        <p className="text-2xl md:text-3xl font-primary uppercase text-white">
+          {name}
+        </p>
+        <div className="border border-secondary rounded-2xl py-4 px-6">
+          {/* {amenities.map((amenity, index) => (
             <p
               key={index}
               className="md:text-[1.063rem] text-light flex items-center gap-2"
@@ -63,12 +62,45 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
               <span>{amenity.icon}</span>
               {amenity.name}
             </p>
-          ))}
+          ))} */}
+          <SwiperCarousel
+            data={amenities}
+            slidesPerView={1.8}
+            spaceBetween={16}
+            modules={[Autoplay]}
+            autoplay={{
+              delay: 1000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: false,
+            }}
+            breakpoints={{
+              768: {
+                slidesPerView: 2.6,
+                spaceBetween: 10,
+              },
+            }}
+            speed={2000}
+            loop
+            className="w-full"
+            renderSlide={(amenity) => (
+              <p
+                key={index}
+                className="text-nowrap text-white flex items-center gap-2"
+              >
+                <span className="text-secondary">{amenity.icon}</span>
+                {amenity.name}
+              </p>
+            )}
+          />
         </div>
+        <p className="md:text-[1.063rem] text-white">{description}</p>
+
         <LinkButton
           href={cta.href}
           label={cta.label}
-          className="bg-primary text-secondary w-full justify-center rounded-full gap-6"
+          arrowIcon={false}
+          bookNowIcon
+          className="bg-secondary text-white border-none w-full justify-center rounded-sm py-3 gap-6"
         />
       </div>
     </div>

@@ -61,8 +61,8 @@ const SectionHeading: React.FC<SectionHeadingDescProps> = ({
             } ${textCenter ? "text-center" : ""} ${
               smTextCenter ? "max-md:text-center" : ""
             } ${
-              titleColor ? `text-${titleColor}` : "text-secondary"
-            } md:text-5xl/tight text-3xl font-primary uppercase`}
+              titleColor ? `text-${titleColor}` : "text-primary"
+            } md:text-4xl/tight text-3xl font-primary uppercase`}
           />
         )}
 
@@ -80,7 +80,7 @@ const SectionHeading: React.FC<SectionHeadingDescProps> = ({
       {subTitle && (
         <Headings
           level={subTitleLevel}
-          className={`text-2xl uppercase font-primary ${subTitleClassName} ${subTitleColor ? `text-${subTitleColor}` : "text-secondary"} ${
+          className={`text-2xl uppercase font-primary ${subTitleClassName} ${subTitleColor ? `text-${subTitleColor}` : "text-primary"} ${
             mdTextCenter ? "md:text-center" : ""
           } ${textCenter ? "text-center mx-auto" : ""} ${
             smTextCenter ? "max-md:text-center" : ""

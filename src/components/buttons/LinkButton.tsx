@@ -5,7 +5,8 @@ interface LinkButtonProps {
   className?: string;
   whatsAppIcon?: boolean;
   arrowIcon?: boolean;
-  getDirectionIcon?: boolean;
+  bookNowIcon?: boolean;
+  directionIcon?: boolean;
   [key: string]: unknown;
   showSecureBadge?: boolean;
   secureBadgeText?: string;
@@ -14,6 +15,9 @@ interface LinkButtonProps {
 const LinkButton: React.FC<LinkButtonProps> = ({
   href,
   label,
+  directionIcon = false,
+  arrowIcon = true,
+  bookNowIcon = false,
   className = "",
   ...props
 }) => {
@@ -25,13 +29,19 @@ const LinkButton: React.FC<LinkButtonProps> = ({
       className={`flex uppercase rounded-full items-center gap-2 border w-fit px-4 py-2 font-semibold hover:scale-95 transition-all duration-300 ease-in-out hover:scale-x-105 active:scale-95 ${className}`}
       {...props}
     >
-      {/* {whatsAppIcon && <WhatsAppIcon />} */}
+      {bookNowIcon && <BookNowIcon />}
       {label}
-      <span>
-        <ArrowIcon />
-      </span>
+      {arrowIcon && (
+        <span>
+          <ArrowIcon />
+        </span>
+      )}
 
-      {/* {getDirectionIcon && <GetDirections />}  */}
+      {directionIcon && (
+        <span>
+          <GetDirections />
+        </span>
+      )}
     </Link>
   );
 };
@@ -128,3 +138,51 @@ export const ArrowIcon = () => (
 //     />
 //   </svg>
 // );
+
+export const GetDirections = () => (
+  <svg
+    width={24}
+    height={24}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M20.0031 14.9996C20.0031 14.9996 22.0021 13.5266 22.0021 12.9996C22.0021 12.4726 20.0021 10.9996 20.0021 10.9996M21.7771 12.8666C20.3651 13.1566 17.7191 13.2696 16.4091 10.8166C15.8661 9.95258 15.9681 8.50658 15.9681 6.86058C15.9341 6.19058 15.3621 4.96958 13.9301 5.00058C12.4981 5.03158 12.0281 6.20658 11.9721 6.79058V16.9016C11.9861 17.7536 11.4921 18.9986 9.97607 18.9986C8.49607 18.9986 7.91607 17.6866 8.04407 16.7036C8.39007 14.0396 7.58107 11.2466 4.08107 11.0026H1.99707"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const BookNowIcon = () => (
+  <svg
+    width={24}
+    height={24}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g clipPath="url(#clip0_2411_10235)">
+      <path
+        d="M7.3125 0.1875C7.00125 0.1875 6.75 0.43875 6.75 0.75V3.1875H5.4375C3.06 3.1875 1.125 5.1225 1.125 7.5V19.5C1.125 21.8775 3.06 23.8125 5.4375 23.8125H10.125C10.4362 23.8125 10.6875 23.5613 10.6875 23.25C10.6875 22.9387 10.4362 22.6875 10.125 22.6875H5.4375C3.68062 22.6875 2.25 21.2569 2.25 19.5V8.0625H21.75V9.43125C21.75 9.7425 22.0012 9.99375 22.3125 9.99375C22.6238 9.99375 22.875 9.7425 22.875 9.43125V7.5C22.875 5.1225 20.94 3.1875 18.5625 3.1875H17.25V0.75C17.25 0.43875 16.9987 0.1875 16.6875 0.1875C16.3763 0.1875 16.125 0.43875 16.125 0.75V3.1875H7.875V0.75C7.875 0.43875 7.62375 0.1875 7.3125 0.1875ZM18.5625 4.3125C20.1281 4.3125 21.4312 5.44688 21.6975 6.9375H2.3025C2.56875 5.44688 3.87187 4.3125 5.4375 4.3125H18.5625Z"
+        fill="white"
+      />
+      <path
+        d="M16.6875 9.5625C12.7594 9.5625 9.5625 12.7594 9.5625 16.6875C9.5625 20.6156 12.7594 23.8125 16.6875 23.8125C20.6156 23.8125 23.8125 20.6156 23.8125 16.6875C23.8125 12.7594 20.6156 9.5625 16.6875 9.5625ZM16.6875 22.6875C13.38 22.6875 10.6875 19.9969 10.6875 16.6875C10.6875 13.3781 13.38 10.6875 16.6875 10.6875C19.995 10.6875 22.6875 13.3781 22.6875 16.6875C22.6875 19.9969 19.995 22.6875 16.6875 22.6875Z"
+        fill="white"
+      />
+      <path
+        d="M19.8671 14.5877L16.2146 17.9777L14.6378 16.4683C14.4128 16.2527 14.0584 16.262 13.8428 16.4852C13.6271 16.7102 13.6365 17.0664 13.8596 17.2802L15.819 19.1552C15.9278 19.2583 16.0684 19.3108 16.2071 19.3108C16.344 19.3108 16.4809 19.2602 16.5896 19.1608L20.6303 15.4108C20.8571 15.1989 20.8721 14.8427 20.6603 14.6158C20.4503 14.3908 20.094 14.3758 19.8671 14.5877Z"
+        fill="white"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip0_2411_10235">
+        <rect width={24} height={24} fill="white" />
+      </clipPath>
+    </defs>
+  </svg>
+);

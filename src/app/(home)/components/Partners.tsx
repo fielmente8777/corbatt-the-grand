@@ -1,6 +1,6 @@
 "use client";
 import { AboutUsTypes } from "@/@types/type";
-import { Container } from "@/components/sectionComponants";
+import { Container, Section } from "@/components/sectionComponants";
 import SwiperCarousel from "@/components/sliders/SwiperCarousel";
 import Image from "next/image";
 import { Autoplay, FreeMode } from "swiper/modules";
@@ -11,9 +11,9 @@ interface PartnerProps {
 
 const Partners: React.FC<PartnerProps> = ({ partners }) => {
   return (
-    <div className="mt-10">
-      <Container className="space-y-6">
-        <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" />
+    <Section defaultPadding={false} className=" py-10 border-t border-secondary">
+      <Container>
+        {/* <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" /> */}
         <div className="md:grid hidden grid-cols-4 gap-18 items-center w-full">
           {partners?.map((item, index) => (
             <div
@@ -82,9 +82,9 @@ const Partners: React.FC<PartnerProps> = ({ partners }) => {
             )}
           />
         </div>
-        <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" />
+        {/* <div className="bg-[linear-gradient(to_right,#FFFFFF,#FFCB24,#FFFFFF)] h-[0.8px] w-full mx-auto" /> */}
       </Container>
-    </div>
+    </Section>
   );
 };
 

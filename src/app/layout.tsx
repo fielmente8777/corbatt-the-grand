@@ -1,25 +1,37 @@
 import Call from "@/components/ContactButton/Call";
 import Whatsapp from "@/components/ContactButton/WhatsApp";
+import Footer from "@/components/footer/Footer";
+import NavBar from "@/components/navbar/NavBar";
 import { WebProvider } from "@/context-api/WebContext";
 import { contact } from "@/utils/constent";
 import type { Metadata } from "next";
-import { Rozha_One, Poppins } from "next/font/google";
+import { Aboreto, Montserrat } from "next/font/google";
+
+import Script from "next/script";
 import "./globals.css";
 import "./style.scss";
-import NavBar from "@/components/navbar/NavBar";
-import Footer from "@/components/footer/Footer";
-import Script from "next/script";
 
-const rozha = Rozha_One({
+// const rozha = Rozha_One({
+//   subsets: ["latin"],
+//   variable: "--font-rozha",
+//   weight: ["400"],
+// });
+
+// const poppins = Poppins({
+//   subsets: ["latin"],
+//   variable: "--font-poppins",
+//   weight: ["400", "500", "600", "700"],
+// });
+
+const aboreto = Aboreto({
+  variable: "--font-aboreto",
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-rozha",
-  weight: ["400"],
 });
 
-const poppins = Poppins({
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -53,7 +65,7 @@ export default function RootLayout({
         {/* <!-- End Google Tag Manager - - > */}
       </head>
       <body
-        className={`${rozha.variable} ${poppins.variable} antialiased`}
+        className={`${aboreto.variable} ${montserrat.variable} scroll-smooth antialiased`}
         suppressHydrationWarning={true}
       >
         {/* <!-- Google Tag Manager (noscript) --> */}

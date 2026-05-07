@@ -7,7 +7,12 @@ import AboutWedding from "./components/AboutWedding";
 import Gallery from "./components/Gallery";
 import WeddingServices from "./components/WeddingServices";
 import { Metadata } from "next";
-
+import Intro from "./components/Intro";
+import Curated from "./components/Curated";
+import Faq from "./components/Faq";
+import Partners from "../(home)/components/Partners";
+import { corbettLandingData } from "../(home)/components/LandingPageData";
+import SlidingTitle from "@/components/sliders/SlidingTitle";
 
 export const metadata: Metadata = {
   title:
@@ -34,20 +39,31 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function WeddingPage() {
   return (
     <main>
       <VideoBanner {...corbettWeddingData.bannerData} />
-      <SectionWithContainer containerClassName="md:border border-primary md:rounded-4xl">
-        <div className="md:rounded-full md:shadow-xl md:py-3 bg-white">
-          <Form2 rounded singleDate />
+      <SectionWithContainer>
+        <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
+          Enjoy a 10% Discount on WEDDING BOOKINGS! Limited DATES AvailablE!
+        </h2>
+        <div className="md:border border-primary md:rounded-4xl">
+          <div className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary">
+            <Form2 rounded singleDate />
+          </div>
         </div>
       </SectionWithContainer>
-      <AboutWedding {...corbettWeddingData.aboutWedding} />
+      {/* 
       <Gallery {...corbettWeddingData.gallery} />
-      <WeddingServices {...corbettWeddingData.weddingServicesData} />
+      <WeddingServices {...corbettWeddingData.weddingServicesData} /> */}
+      <Intro {...corbettWeddingData.introData} />
+      <SlidingTitle items={corbettWeddingData.highlightData.items} />
+      <AboutWedding {...corbettWeddingData.aboutWedding} />
+      <Curated {...corbettWeddingData.curatedData} />
+
+      <Partners partners={corbettLandingData.partners.cards} />
       <Rooms {...corbettWeddingData.roomsData} />
+      <Faq {...corbettWeddingData.faqData} />
     </main>
   );
 }

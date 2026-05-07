@@ -22,7 +22,7 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
   // filter video type is present
   return (
     <SectionWithContainer containerClassName="md:space-y-16 space-y-8">
-      <SectionHeading title={title} textCenter line logo />
+      <SectionHeading title={title} textCenter  />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 gap-4">
         {images?.map((src, index) => (
@@ -38,7 +38,7 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
       <LinkButton
         href={cta.href}
         label={cta.label}
-        className="bg-primary text-secondary mx-auto gap-6"
+        className="bg-secondary text-white w-fit rounded-md px-8 py-3 mx-auto gap-6"
       />
     </SectionWithContainer>
   );

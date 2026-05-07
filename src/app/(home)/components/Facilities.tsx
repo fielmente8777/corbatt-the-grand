@@ -17,7 +17,7 @@ const Facilities: React.FC<FacilitiesTypes> = ({
       <LinkButton
         href={cta.href}
         label={cta.label}
-        className="bg-primary text-secondary w-fit rounded-full gap-6 mx-auto"
+        className="bg-secondary text-primary w-fit rounded-full gap-6 mx-auto"
       />
     </SectionWithContainer>
   );
