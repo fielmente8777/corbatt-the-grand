@@ -51,8 +51,7 @@ const Intro: React.FC<introProps> = ({
           <LinkButton
             href={link.href}
             label={link.label}
-            arrowIcon={false}
-            bookNowIcon
+           
             className="bg-secondary text-white w-fit rounded-md justify-center gap-2 px-4 py-2.5"
           />
         </div>
