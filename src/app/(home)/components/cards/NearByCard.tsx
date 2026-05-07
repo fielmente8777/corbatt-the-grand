@@ -1,4 +1,4 @@
-import { NearbyProps } from "@/@types/@types";
+import { NearbyProps } from "@/@types/type";
 import Image from "next/image";
 
 const NearByCard: React.FC<NearbyProps["items"][0]> = ({ image, title }) => {
