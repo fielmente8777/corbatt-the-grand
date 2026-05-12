@@ -52,9 +52,14 @@ const Intro: React.FC<introProps> = ({
           <LinkButton
             href={link.href}
             label={link.label}
+<<<<<<< HEAD
             arrowIcon={false}
             bookNowIcon
             className="bg-secondary text-white w-fit max-md:w-full rounded-md justify-center gap-2 px-4 py-2.5"
+=======
+           
+            className="bg-secondary text-white w-fit rounded-md justify-center gap-2 px-4 py-2.5"
+>>>>>>> b434cd9024164483671306860262307bd59800fa
           />
         </div>
         <div className="w-full lg:block hidden relative aspect-[4/3.25]">
