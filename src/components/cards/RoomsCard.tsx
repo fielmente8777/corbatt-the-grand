@@ -65,7 +65,7 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
           ))} */}
           <SwiperCarousel
             data={amenities}
-            slidesPerView={1.8}
+            slidesPerView={1.2}
             spaceBetween={16}
             modules={[Autoplay]}
             autoplay={{

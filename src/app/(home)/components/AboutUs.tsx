@@ -81,7 +81,7 @@ const AboutUs: React.FC<Props> = ({
             label={link.label}
             arrowIcon={false}
             bookNowIcon
-            className="bg-secondary text-white w-fit rounded-full gap-6"
+            className="bg-secondary text-white lg:w-fit justify-center w-full rounded-lg gap-6"
           />
         </div>
       </div>

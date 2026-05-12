@@ -38,7 +38,7 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
       <LinkButton
         href={cta.href}
         label={cta.label}
-        className="bg-secondary text-white w-fit rounded-md px-8 py-3 mx-auto gap-6"
+        className="bg-secondary text-white w-fit max-md:w-full justify-center rounded-md px-8 py-3 mx-auto gap-6"
       />
     </SectionWithContainer>
   );

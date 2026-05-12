@@ -1,6 +1,10 @@
 import VideoBanner from "@/components/Banner/VideoBanner";
 import Form2 from "@/components/forms/Form2";
-import { SectionWithContainer } from "@/components/sectionComponants";
+import {
+  Container,
+  Section,
+  SectionWithContainer,
+} from "@/components/sectionComponants";
 import AboutUs from "./components/AboutUs";
 import { corbettLandingData } from "./components/LandingPageData";
 import Partners from "./components/Partners";
@@ -13,16 +17,16 @@ export default function Home() {
   return (
     <main className="">
       <VideoBanner {...corbettLandingData.bannerData} />
-      <SectionWithContainer>
-        <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
-          Enjoy a 10% Discount on your stay! Limited Rooms Available.
-        </h2>
-        <div className="md:border border-primary md:rounded-4xl">
-          <div className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary">
-            <Form2 rounded singleDate />
-          </div>
-        </div>
-      </SectionWithContainer>
+      <Section>
+        <Container>
+          <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
+            Enjoy a 10% Discount on your stay! Limited Rooms Available.
+          </h2>
+        </Container>
+        <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
+          <Form2 rounded singleDate />
+        </Container>
+      </Section>
 
       <AboutUs {...corbettLandingData.aboutData} />
       <Partners partners={corbettLandingData.partners.cards} />

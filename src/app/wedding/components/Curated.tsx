@@ -46,7 +46,7 @@ const Curated: React.FC<CuratedProps> = ({
       <LinkButton
         href={link.href}
         label={link.label}
-        className="bg-primary text-white w-fit rounded-md max-md:hidden mx-auto mt-6 border-none"
+        className="bg-primary text-white w-fit rounded-md max-md:w-full justify-center px-8 py-3 mx-auto mt-6 border-none"
       />
     </SectionWithContainer>
   );

@@ -38,6 +38,7 @@ const Intro: React.FC<introProps> = ({
               muted
               autoPlay
               loop
+              controls={false}
             />
           </div>
           {/* <CtaBtn
@@ -53,7 +54,7 @@ const Intro: React.FC<introProps> = ({
             label={link.label}
             arrowIcon={false}
             bookNowIcon
-            className="bg-secondary text-white w-fit rounded-md justify-center gap-2 px-4 py-2.5"
+            className="bg-secondary text-white w-fit max-md:w-full rounded-md justify-center gap-2 px-4 py-2.5"
           />
         </div>
         <div className="w-full lg:block hidden relative aspect-[4/3.25]">
@@ -74,6 +75,7 @@ const Intro: React.FC<introProps> = ({
                 muted
                 autoPlay
                 loop
+                controls={false}
               />
             </div>
           </div>

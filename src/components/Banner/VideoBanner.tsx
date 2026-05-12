@@ -23,8 +23,8 @@ const VideoBanner: React.FC<BannerProps> = ({
   SocialLinks,
 }) => {
   return (
-    <section className="max_screen_width  md:px-6 px-4">
-      <div className="relative w-full lg:aspect-[4/1.76] aspect-4/6 rounded-4xl overflow-hidden">
+    <section className="max_screen_width  md:px-6 px-0">
+      <div className="relative w-full lg:aspect-[4/1.76] aspect-4/3 md:rounded-4xl overflow-hidden">
         <LazyLoadedVideo
           src={src}
           poster={poster}

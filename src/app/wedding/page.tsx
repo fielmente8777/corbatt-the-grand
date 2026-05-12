@@ -1,18 +1,16 @@
 import VideoBanner from "@/components/Banner/VideoBanner";
 import Form2 from "@/components/forms/Form2";
-import { SectionWithContainer } from "@/components/sectionComponants";
-import { corbettWeddingData } from "./components/corbettWeddingData";
+import { Container, Section } from "@/components/sectionComponants";
+import SlidingTitle from "@/components/sliders/SlidingTitle";
+import { Metadata } from "next";
+import { corbettLandingData } from "../(home)/components/LandingPageData";
+import Partners from "../(home)/components/Partners";
 import Rooms from "../(home)/components/Rooms";
 import AboutWedding from "./components/AboutWedding";
-import Gallery from "./components/Gallery";
-import WeddingServices from "./components/WeddingServices";
-import { Metadata } from "next";
-import Intro from "./components/Intro";
+import { corbettWeddingData } from "./components/corbettWeddingData";
 import Curated from "./components/Curated";
 import Faq from "./components/Faq";
-import Partners from "../(home)/components/Partners";
-import { corbettLandingData } from "../(home)/components/LandingPageData";
-import SlidingTitle from "@/components/sliders/SlidingTitle";
+import Intro from "./components/Intro";
 
 export const metadata: Metadata = {
   title:
@@ -43,16 +41,16 @@ export default function WeddingPage() {
   return (
     <main>
       <VideoBanner {...corbettWeddingData.bannerData} />
-      <SectionWithContainer>
-        <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
-          Enjoy a 10% Discount on WEDDING BOOKINGS! Limited DATES AvailablE!
-        </h2>
-        <div className="md:border border-primary md:rounded-4xl">
-          <div className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary">
-            <Form2 rounded singleDate />
-          </div>
-        </div>
-      </SectionWithContainer>
+      <Section>
+        <Container>
+          <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
+            Enjoy a 10% Discount on WEDDING BOOKINGS! Limited DATES AvailablE!
+          </h2>
+        </Container>
+        <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
+          <Form2 rounded singleDate />
+        </Container>
+      </Section>
       {/* 
       <Gallery {...corbettWeddingData.gallery} />
       <WeddingServices {...corbettWeddingData.weddingServicesData} /> */}

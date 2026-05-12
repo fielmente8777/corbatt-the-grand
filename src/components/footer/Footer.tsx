@@ -125,7 +125,7 @@ const Footer = () => {
                     label="Get Direction"
                     arrowIcon={false}
                     directionIcon
-                    className="bg-transparent text-white border-white justify-center rounded-md mt-6 w-fit "
+                    className="bg-transparent text-white border-white justify-center rounded-md mt-6 w-fit max-md:mx-auto"
                   />
                 )}
               </ul>

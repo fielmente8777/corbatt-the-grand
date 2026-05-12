@@ -63,7 +63,7 @@ const Experiences: React.FC<ExperiencesProps> = ({ title, items, link }) => {
                       href={link.href}
                       arrowIcon={false}
                       bookNowIcon
-                      className="w-fit! bg-secondary text-white border-none rounded-lg "
+                      className="w-fit max-md:w-full justify-center bg-secondary text-white border-none rounded-lg "
                     />
                   </div>
                 </div>
