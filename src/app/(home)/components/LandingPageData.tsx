@@ -45,9 +45,9 @@ export const corbettLandingData = {
       "Nestled in the foothills of Kumaon, Corbett The Grand draws inspiration from the scale and spirit of Corbett National Park. Founded in 2016, our resort reflects a deep respect for the region’s culture, landscape, and ecological heritage.",
       "Set across 20+ acres of landscaped gardens, paddy fields, and mango and lychee orchards, the resort offers over 150 plush cottages and rooms, where understated luxury meets nature, purpose, and timeless serenity.",
     ],
-    image: "/home/intro-1.png",
+    image: "/home/aboutus.jpg",
     video: {
-      src: "/resort-video.mp4",
+      src: "/view.mp4",
       poster: "/home/intro-2.png",
     },
     link: {
