@@ -2,16 +2,15 @@ import VideoBanner from "@/components/Banner/VideoBanner";
 import Form2 from "@/components/forms/Form2";
 import {
   Container,
-  Section,
-  SectionWithContainer,
+  Section
 } from "@/components/sectionComponants";
 import AboutUs from "./components/AboutUs";
+import Experiences from "./components/Experiences";
 import { corbettLandingData } from "./components/LandingPageData";
+import Nearby from "./components/Nearby";
 import Partners from "./components/Partners";
 import Rooms from "./components/Rooms";
 import Testimonials from "./components/Testimonials";
-import Experiences from "./components/Experiences";
-import Nearby from "./components/Nearby";
 
 export default function Home() {
   return (
