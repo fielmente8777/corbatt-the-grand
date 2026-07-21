@@ -60,6 +60,13 @@ export const corbettWeddingData = {
       "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with a 100 room accommodation, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
     ],
     image: "/home/aboutus.jpg",
+    images: [
+      "/wedding/img-1.jpg",
+      "/wedding/img-2.jpg",
+      "/wedding/img-3.jpg",
+      "/wedding/img-4.jpg",
+      "/wedding/img-5.jpg",
+    ],
     video: {
       src: "https://eazotel-client-webp-image.s3.ap-south-1.amazonaws.com/corbatt-the-grand/Haldi-Reel-Corbett-grand.mp4",
       poster: "/wedding/poster.png",
@@ -115,7 +122,20 @@ export const corbettWeddingData = {
     description: [
       "Every wedding should be as unique as your love. At Corbett The Grand, personalize every detail with curated packages and enjoy a seamless, all-in-one celebration, from stunning vows to elegant bridal suites.",
     ],
-    images: ["/wedding/curated-1.png", "/wedding/curated-2.png"],
+    images: [
+      // "/wedding/curated-1.png",
+      // "/wedding/curated-2.png",
+      "/wedding/new-weding/Rectangle-34624282.png",
+      "/wedding/new-weding/Rectangle-34624285.png",
+      "/wedding/new-weding/Rectangle-34624283.png",
+      "/wedding/new-weding/Rectangle-34624288.png",
+      "/wedding/new-weding/Rectangle-34624284.png",
+      "/wedding/new-weding/Rectangle-34624289.png",
+      "/wedding/new-weding/Rectangle-34624286.png",
+      "/wedding/new-weding/Rectangle-34624290.png",
+      "/wedding/new-weding/Rectangle-34624287.png",
+      "/wedding/new-weding/Rectangle-34624291.png",
+    ],
     link: {
       label: "INQUIRE NOW",
       href: contact.WhatsappCta,
