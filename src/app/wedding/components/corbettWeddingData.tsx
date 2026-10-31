@@ -1,3 +1,5 @@
+import { whatsappLink } from "@/lib/contact-links";
+const weddingWhatsApp = whatsappLink("wedding");
 import { SocialLinks } from "@/components/footer/footerdata";
 import { contact } from "@/utils/constent";
 import {
@@ -19,7 +21,7 @@ export const corbettWeddingData = {
     actions: [
       {
         label: "Call:" + contact.phone[0],
-        href: "tel:" + contact.phone[1] + "",
+        href: "tel:" + contact.phone[0].replace(/[^+0-9]/g, "") + "",
       },
     ],
   },
@@ -33,7 +35,7 @@ export const corbettWeddingData = {
     ],
     description:
       "Celebrate your love in a setting as beautiful as your story. Book your dream wedding with us today.",
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: weddingWhatsApp },
   },
 
   gallery: {
@@ -51,13 +53,13 @@ export const corbettWeddingData = {
       "/gallery/img4.webp",
       "/gallery/img6.webp",
     ],
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: weddingWhatsApp },
   },
 
   introData: {
     title: "Grand Weddings at Corbett The Grand",
     description: [
-      "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with a 100 room accommodation, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
+      "Weddings are beautiful with stunning landscapes, soothing weather, a lush garden setting for your ceremony and a warm reception room. Corbett the Grand is the ideal choice for your destination wedding. Corbett the Grand meets all of your needs with 150+ rooms and cottages, four spacious, air-conditioned, versatile meeting and function venues, opening out to the pool & gardens, beautifully landscaped gardens, party lawns to cater up to 2000 people and the reserve. Indoor and outdoor areas for breakout and catering.",
     ],
     image: "/home/aboutus.jpg",
     images: [
@@ -73,13 +75,13 @@ export const corbettWeddingData = {
     },
     link: {
       label: "INQUIRE NOW",
-      href: contact.WhatsappCta,
+      href: weddingWhatsApp,
     },
   },
 
   weddingServicesData: {
     title: "<i>Featured Wedding Services</i>",
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: weddingWhatsApp },
     facilities: [
       {
         alt: "DECORATIONS",
@@ -138,7 +140,7 @@ export const corbettWeddingData = {
     ],
     link: {
       label: "INQUIRE NOW",
-      href: contact.WhatsappCta,
+      href: weddingWhatsApp,
     },
   },
 
@@ -163,13 +165,12 @@ export const corbettWeddingData = {
           "Our Superior Rooms offer a refined blend of contemporary comfort and natural serenity, featuring spacious interiors with private balconies that overlook lush garden landscapes. Thoughtfully designed for relaxation and functionality, these 390 sq. ft. rooms provide a calm retreat—ideal for unwinding after a day of exploration or enjoying quiet moments immersed in nature’s tranquility.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          { name: "Plunge Pool", icon: <PlungePool /> },
-          { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Book Now", href: weddingWhatsApp },
       },
       {
         images: [
@@ -197,13 +198,12 @@ export const corbettWeddingData = {
           "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs overlooking serene garden views, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, these cottages are nestled amid rustic surroundings and lush greenery—perfect for unwinding after a jungle safari or enjoying a romantic candlelight evening curated by our butlers",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          { name: "Plunge Pool", icon: <PlungePool /> },
-          { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Book Now", href: weddingWhatsApp },
       },
       {
         images: [
@@ -224,13 +224,12 @@ export const corbettWeddingData = {
           "Our Premium Cottages elevate the stay experience with expansive interiors and uninterrupted pool-facing views, creating a vibrant yet indulgent ambiance. Designed with sophisticated furnishings and refined detailing, these spacious retreats are ideal for guests seeking upscale comfort—whether lounging by the pool or enjoying relaxed evenings in a stylish, resort-inspired setting.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          { name: "Plunge Pool", icon: <PlungePool /> },
-          { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Book Now", href: weddingWhatsApp },
       },
       {
         images: [
@@ -247,12 +246,12 @@ export const corbettWeddingData = {
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
           { name: "Plunge Pool", icon: <PlungePool /> },
-          { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Book Now", href: weddingWhatsApp },
       },
     ],
   },
@@ -315,3 +314,4 @@ export const corbettWeddingData = {
     ],
   },
 };
+

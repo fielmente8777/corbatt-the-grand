@@ -19,10 +19,10 @@ const LazyLoadedVideo: React.FC<VideoProps> = ({
   width,
   height,
   controls = true,
-  autoPlay = true,
+  autoPlay = false,
   loop = true,
   muted = true,           // 👈 default muted so autoplay works
-  preload = "auto",
+  preload = "none",
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,3 +90,4 @@ const LazyLoadedVideo: React.FC<VideoProps> = ({
 
 export default LazyLoadedVideo;
 export { LazyLoadedVideo };
+

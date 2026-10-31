@@ -10,6 +10,8 @@ import { Aboreto, Montserrat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./style.scss";
+import "./editorial.css";
+import ContactAnalytics from "@/components/Enquiry/ContactAnalytics";
 
 // const rozha = Rozha_One({
 //   subsets: ["latin"],
@@ -35,6 +37,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://landing.corbettthegrand.com"),
+  robots: { index: false, follow: true },
+  alternates: { canonical: "https://landing.corbettthegrand.com/" },
   title: "Corbett The Grand | Luxury Resort in Ramnagar, Uttarakhand",
   description:
     "Experience luxury at Corbett The Grand, a premium resort in Ramnagar, Uttarakhand. Plush cottages, spa, weddings & nature-inspired stays near Corbett.",
@@ -80,11 +85,12 @@ export default function RootLayout({
         {/* <!-- End Google Tag Manager (noscript) - - >  */}
 
         <WebProvider>
+          <ContactAnalytics />
           <NavBar />
           {children}
           <Footer />
-          <Call callNumber={contact.phone[0]} />
-          <Whatsapp whatsAppNumber={contact.phone[0]} />
+          <Call />
+          <Whatsapp />
         </WebProvider>
       </body>
       {/* <!-- Eazbot Script (Next.js) --> */}
@@ -103,3 +109,4 @@ export default function RootLayout({
     </html>
   );
 }
+

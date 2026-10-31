@@ -1,3 +1,4 @@
+import { whatsappLink } from "@/lib/contact-links";
 export const enCodeText = encodeURIComponent(`
 Hello 
 I’m planning a family vacation at Corbett The Grand.  
@@ -34,7 +35,7 @@ export const contact = {
     linkedin: "https://www.linkedin.com",
     twitter: "https://x.com/corbettgrand",
   },
-  WhatsappCta: `https://wa.me/+918958988800?text=${enCodeText}`,
+  WhatsappCta: whatsappLink("stay"),
   formDomain: "corbettthegrand",
 };
 
@@ -239,3 +240,4 @@ export const countries: data_Type[] = [
   { name: "ZMB", code: "+260" },
   { name: "ZWE", code: "+263" },
 ];
+

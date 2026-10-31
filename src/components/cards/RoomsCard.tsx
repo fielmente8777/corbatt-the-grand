@@ -38,7 +38,8 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
             <div className="w-full relative md:aspect-[4/2.5] aspect-4/3">
               <Image
                 src={src}
-                alt="Image"
+                alt={name + " at Corbett The Grand"}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 fill
                 className="object-cover rounded-t-2xl"
               />
@@ -108,3 +109,4 @@ const RoomsCard: React.FC<RoomsTypes["rooms"][0] & { index: number }> = ({
 };
 
 export default RoomsCard;
+

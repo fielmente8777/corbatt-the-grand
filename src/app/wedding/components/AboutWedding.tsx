@@ -29,7 +29,7 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
           <div key={index} className="relative w-full aspect-[4/6.4]">
             {/* <Image src={image} alt={image} fill className="object-cover" /> */}
             {src && (
-              <LazyLoadedVideo src={src} loop autoPlay muted controls={false} />
+              <LazyLoadedVideo src={src} autoPlay={false} muted controls preload="none" poster="/bnr.webp" />
             )}
           </div>
         ))}
@@ -45,3 +45,4 @@ const AboutWedding: React.FC<AboutWeddingProps> = ({
 };
 
 export default AboutWedding;
+

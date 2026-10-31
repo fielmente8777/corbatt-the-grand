@@ -34,7 +34,7 @@ export const corbettLandingData = {
     actions: [
       {
         label: "Call:" + contact.phone[0],
-        href: "tel:" + contact.phone[1] + "",
+        href: "tel:" + contact.phone[0].replace(/[^+0-9]/g, "") + "",
       },
     ],
   },
@@ -115,8 +115,7 @@ export const corbettLandingData = {
           "Our Superior Rooms offer a refined blend of contemporary comfort and natural serenity, featuring spacious interiors with private balconies that overlook lush garden landscapes. Thoughtfully designed for relaxation and functionality, these 390 sq. ft. rooms provide a calm retreat—ideal for unwinding after a day of exploration or enjoying quiet moments immersed in nature’s tranquility.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          // { name: "Plunge Pool", icon: <PlungePool /> },
-          // { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
@@ -149,8 +148,7 @@ export const corbettLandingData = {
           "Our Classic Cottages offer a seamless blend of plush interiors and private open sit-outs overlooking serene garden views, creating an elegant indoor–outdoor experience. Thoughtfully designed for complete privacy, these cottages are nestled amid rustic surroundings and lush greenery—perfect for unwinding after a jungle safari or enjoying a romantic candlelight evening curated by our butlers",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          // { name: "Plunge Pool", icon: <PlungePool /> },
-          // { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
@@ -176,8 +174,7 @@ export const corbettLandingData = {
           "Our Premium Cottages elevate the stay experience with expansive interiors and uninterrupted pool-facing views, creating a vibrant yet indulgent ambiance. Designed with sophisticated furnishings and refined detailing, these spacious retreats are ideal for guests seeking upscale comfort—whether lounging by the pool or enjoying relaxed evenings in a stylish, resort-inspired setting.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          // { name: "Plunge Pool", icon: <PlungePool /> },
-          // { name: "Spa", icon: <Spa /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
@@ -198,8 +195,8 @@ export const corbettLandingData = {
           "Our Plunge Pool Cottages redefine luxury and seclusion, offering standalone accommodations with a private plunge pool and exclusive sun deck. Designed for intimate escapes, these 470 sq. ft. cottages combine spacious, high-end interiors with complete privacy—perfect for honeymooners and couples seeking a serene, personalized retreat immersed in nature.",
         amenities: [
           { name: "Tea/Coffee Maker", icon: <Coffee /> },
-          // { name: "Plunge Pool", icon: <PlungePool /> },
-          { name: "Spa", icon: <Spa /> },
+          { name: "Plunge Pool", icon: <PlungePool /> },
+
           { name: "Television", icon: <Television /> },
           { name: "Mini Bar", icon: <MiniBar /> },
           // { name: "Electronic Safe", icon: <ElectronicSafe /> },
@@ -469,3 +466,4 @@ export const corbettLandingData = {
     email: "reservation@corbettthegrand.com",
   },
 };
+

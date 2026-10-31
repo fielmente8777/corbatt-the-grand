@@ -32,7 +32,7 @@ const VideoBanner: React.FC<BannerProps> = ({
           autoPlay
           muted
           controls={false}
-          preload="auto"
+          preload="metadata"
         />
         {/* Call Button */}
         <Link
@@ -67,3 +67,4 @@ const VideoBanner: React.FC<BannerProps> = ({
 };
 
 export default VideoBanner;
+

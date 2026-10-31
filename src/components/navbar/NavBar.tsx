@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "../sectionComponants";
 import { usePathname } from "next/navigation";
-import path from "path";
+import { intentForPath, whatsappLink, telephoneLink } from "@/lib/contact-links";
 
 const NavBar = () => {
   const pathname = usePathname();
@@ -18,13 +18,13 @@ const NavBar = () => {
           Ramnagar, Uttarakhand
         </p>
         <div className="md:w-43 w-40 relative aspect-[4/1.8] md:-ml-12">
-          <Image src="/logo.png" alt="Logo" fill className="object-contain" />
+          <Image src="/logo.png" alt="Corbett The Grand" fill sizes="172px" priority className="object-contain" />
         </div>
 
         <Link
           target="_blank"
           rel="noopener noreferrer"
-          href={contact.WhatsappCta}
+          href={whatsappLink(intentForPath(pathname))}
           className="w-fit bg-secondary uppercase border border-secondary md:flex hidden items-center gap-2 text-white text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-md hover:shadow-lg"
         >
           {pathname === "/" ? (
@@ -37,7 +37,8 @@ const NavBar = () => {
         <Link
           target="_blank"
           rel="noopener noreferrer"
-          href={`tel:${contact.phone[0]}`}
+          href={telephoneLink(intentForPath(pathname))}
+          aria-label="Call Corbett The Grand"
           className="w-fit bg-secondary  border border-secondary md:hidden flex items-center gap-2 text-white text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
         >
           <FillCallIcon />
@@ -67,3 +68,4 @@ export const ArrowIcon = () => (
     />
   </svg>
 );
+

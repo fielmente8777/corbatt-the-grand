@@ -18,12 +18,12 @@ export default function Home() {
       <VideoBanner {...corbettLandingData.bannerData} />
       <Section>
         <Container>
-          <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
-            Enjoy a 10% Discount on your stay! Limited Rooms Available.
-          </h2>
+          <h1 className="font-primary text-secondary text-center md:text-4xl text-2xl mb-6">
+            Plan your stay in Jim Corbett
+          </h1>
         </Container>
         <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
-          <Form2 rounded singleDate />
+          <Form2 rounded />
         </Container>
       </Section>
 
@@ -37,3 +37,4 @@ export default function Home() {
     </main>
   );
 }
+

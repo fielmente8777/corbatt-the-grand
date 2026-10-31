@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title:
     "Luxury Destination Weddings in Jim Corbett | Corbett The Grand, Ramnagar",
   description:
-    "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 100 luxury rooms, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
+    "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 150+ rooms and cottages, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
   keywords: [
     "destination wedding in Jim Corbett",
     "Corbett wedding resort",
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     "garden wedding Corbett",
   ],
   alternates: {
-    canonical: "https://landing.corbettthegrand.com/wedding",
+    canonical: "https://landing.corbettthegrand.com/wedding/",
   },
   openGraph: {
     title:
       "Luxury Destination Weddings in Jim Corbett | Corbett The Grand, Ramnagar",
     description:
-      "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 100 luxury rooms, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
+      "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 150+ rooms and cottages, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
   },
 };
 
@@ -43,9 +43,9 @@ export default function WeddingPage() {
       <VideoBanner {...corbettWeddingData.bannerData} />
       <Section>
         <Container>
-          <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
-            Enjoy a 10% Discount on WEDDING BOOKINGS! Limited DATES AvailablE!
-          </h2>
+          <h1 className="font-primary text-secondary text-center md:text-4xl text-2xl mb-6">
+            Plan your destination wedding in Jim Corbett
+          </h1>
         </Container>
         <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
           <Form2 rounded singleDate />
@@ -65,3 +65,4 @@ export default function WeddingPage() {
     </main>
   );
 }
+
