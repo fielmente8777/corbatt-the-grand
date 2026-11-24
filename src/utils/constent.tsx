@@ -34,7 +34,7 @@ export const contact = {
     linkedin: "https://www.linkedin.com",
     twitter: "https://x.com/corbettgrand",
   },
-  WhatsappCta: `https://wa.me/+918958988800?text=${enCodeText}`,
+  WhatsappCta: `https://wa.me/+1 711-745-9883?text=${enCodeText}`,
   formDomain: "corbettthegrand",
 };
 
