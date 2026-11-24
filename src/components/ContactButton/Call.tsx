@@ -15,7 +15,7 @@ function Call({ callNumber }: { callNumber: string }) {
       className={`fixed bottom-10 lg:left-3  left-4 z-20 cursor-pointer`}
     >
       <Link
-        href={`tel: ${callNumber ? callNumber : "+911234567890"} `}
+        href={`tel:${(callNumber || "+918958988800").replace(/\s+/g, "")}`}
         target="_blank"
         rel="noreferrer"
         className="w-12 h-12 rounded-full flex items-center justify-center bg-blue-700 hover:bg-secondary/95 hover:shadow-2xl transition-all"

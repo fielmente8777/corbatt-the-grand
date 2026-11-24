@@ -11,12 +11,20 @@ import { corbettWeddingData } from "./components/corbettWeddingData";
 import Curated from "./components/Curated";
 import Faq from "./components/Faq";
 import Intro from "./components/Intro";
+import {
+  GuestExperiences,
+  RealWeddings,
+  WeddingClosingCta,
+  WeddingFunctions,
+  WeddingUsps,
+  WeddingVenues,
+} from "./components/WeddingSections";
 
 export const metadata: Metadata = {
   title:
     "Luxury Destination Weddings in Jim Corbett | Corbett The Grand, Ramnagar",
   description:
-    "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 100 luxury rooms, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
+    "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 150+ cottages & rooms, four lawns for up to 2,000 guests, a 4,200 sq. ft. pillar-less banquet hall, curated wedding packages & premium hospitality.",
   keywords: [
     "destination wedding in Jim Corbett",
     "Corbett wedding resort",
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
     title:
       "Luxury Destination Weddings in Jim Corbett | Corbett The Grand, Ramnagar",
     description:
-      "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 100 luxury rooms, grand lawns for 2000 guests, pillar-less banquet halls, curated wedding packages & premium hospitality.",
+      "Host your dream destination wedding in Jim Corbett at Corbett The Grand, Ramnagar. 150+ cottages & rooms, four lawns for up to 2,000 guests, a 4,200 sq. ft. pillar-less banquet hall, curated wedding packages & premium hospitality.",
   },
 };
 
@@ -54,14 +62,19 @@ export default function WeddingPage() {
       {/* 
       <Gallery {...corbettWeddingData.gallery} />
       <WeddingServices {...corbettWeddingData.weddingServicesData} /> */}
+      <WeddingUsps {...corbettWeddingData.uspData} />
       <Intro {...corbettWeddingData.introData} />
       <SlidingTitle items={corbettWeddingData.highlightData.items} />
+      <WeddingVenues {...corbettWeddingData.venuesData} />
+      <RealWeddings {...corbettWeddingData.realWeddingsData} />
+      <WeddingFunctions {...corbettWeddingData.functionsData} />
       <AboutWedding {...corbettWeddingData.aboutWedding} />
+      <GuestExperiences {...corbettWeddingData.guestExperiencesData} />
       <Curated {...corbettWeddingData.curatedData} />
-
-      <Partners partners={corbettLandingData.partners.cards} />
       <Rooms {...corbettWeddingData.roomsData} />
+      <Partners partners={corbettLandingData.partners.cards} />
       <Faq {...corbettWeddingData.faqData} />
+      <WeddingClosingCta {...corbettWeddingData.closingCtaData} />
     </main>
   );
 }

@@ -34,7 +34,7 @@ export const corbettLandingData = {
     actions: [
       {
         label: "Call:" + contact.phone[0],
-        href: "tel:" + contact.phone[1] + "",
+        href: "tel:" + contact.phone[0].replace(/\s+/g, ""),
       },
     ],
   },
