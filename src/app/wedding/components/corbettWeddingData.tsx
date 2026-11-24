@@ -9,6 +9,10 @@ import {
   Television,
 } from "@/utils/roomAmenitiesIcon";
 
+// Every wedding CTA opens the enquiry form at the top of the page
+// (WhatsApp stays available through the floating button).
+export const ENQUIRE_HREF = "#enquire";
+
 export const corbettWeddingData = {
   bannerData: {
     video: {
@@ -33,7 +37,7 @@ export const corbettWeddingData = {
     ],
     description:
       "Celebrate your love in a setting as beautiful as your story. Book your dream wedding with us today.",
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: ENQUIRE_HREF },
   },
 
   gallery: {
@@ -51,7 +55,7 @@ export const corbettWeddingData = {
       "/gallery/img4.webp",
       "/gallery/img6.webp",
     ],
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: ENQUIRE_HREF },
   },
 
   uspData: {
@@ -100,7 +104,7 @@ export const corbettWeddingData = {
         image: "/facilities/swimming_f.jpg",
       },
     ],
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: ENQUIRE_HREF },
   },
 
   realWeddingsData: {
@@ -155,7 +159,7 @@ export const corbettWeddingData = {
         description: "Host up to 2,000 guests for the reception, then a leisurely post-wedding brunch for family.",
       },
     ],
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: ENQUIRE_HREF },
   },
 
   guestExperiencesData: {
@@ -179,7 +183,7 @@ export const corbettWeddingData = {
     description:
       "Share your dates and guest count. Our wedding team will send venue options, packages and availability. Enjoy 10% off on wedding bookings for limited dates.",
     image: "/wedding/real/floral-tunnel.webp",
-    primaryCta: { label: "Inquire now", href: contact.WhatsappCta },
+    primaryCta: { label: "Inquire now", href: ENQUIRE_HREF },
     callLabel: "Call " + contact.phone[0],
     callHref: "tel:" + contact.phone[0].replace(/\s+/g, ""),
   },
@@ -203,13 +207,13 @@ export const corbettWeddingData = {
     },
     link: {
       label: "INQUIRE NOW",
-      href: contact.WhatsappCta,
+      href: ENQUIRE_HREF,
     },
   },
 
   weddingServicesData: {
     title: "<i>Featured Wedding Services</i>",
-    cta: { label: "Inquire now", href: contact.WhatsappCta },
+    cta: { label: "Inquire now", href: ENQUIRE_HREF },
     facilities: [
       {
         alt: "DECORATIONS",
@@ -270,7 +274,7 @@ export const corbettWeddingData = {
     ],
     link: {
       label: "INQUIRE NOW",
-      href: contact.WhatsappCta,
+      href: ENQUIRE_HREF,
     },
   },
 
@@ -301,7 +305,7 @@ export const corbettWeddingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Check availability", href: ENQUIRE_HREF },
       },
       {
         images: [
@@ -335,7 +339,7 @@ export const corbettWeddingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Check availability", href: ENQUIRE_HREF },
       },
       {
         images: [
@@ -362,7 +366,7 @@ export const corbettWeddingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Check availability", href: ENQUIRE_HREF },
       },
       {
         images: [
@@ -384,7 +388,7 @@ export const corbettWeddingData = {
           { name: "Mini Bar", icon: <MiniBar /> },
           { name: "Electronic Safe", icon: <ElectronicSafe /> },
         ],
-        cta: { label: "Book Now", href: contact.WhatsappCta },
+        cta: { label: "Check availability", href: ENQUIRE_HREF },
       },
     ],
   },

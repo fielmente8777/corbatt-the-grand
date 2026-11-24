@@ -21,11 +21,11 @@ const LinkButton: React.FC<LinkButtonProps> = ({
   className = "",
   ...props
 }) => {
+  const isInPage = href.startsWith("#");
   return (
     <Link
       href={href}
-      target="_blank"
-      rel="noreferrer"
+      {...(isInPage ? {} : { target: "_blank", rel: "noreferrer" })}
       className={`flex uppercase rounded-full items-center gap-2 border w-fit px-4 py-2 font-semibold hover:scale-95 transition-all duration-300 ease-in-out hover:scale-x-105 active:scale-95 ${className}`}
       {...props}
     >
