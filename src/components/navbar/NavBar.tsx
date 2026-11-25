@@ -5,11 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "../sectionComponants";
 import { usePathname } from "next/navigation";
-import path from "path";
 
 const NavBar = () => {
   const pathname = usePathname();
   if (pathname === "/thank-you/") return null;
+  const isWedding = pathname?.startsWith("/wedding");
   return (
     <header className="bg-white max_screen_width py-4">
       <Container className="flex items-center justify-between w-full">
@@ -22,9 +22,13 @@ const NavBar = () => {
         </div>
 
         <Link
-          target="_blank"
-          rel="noopener noreferrer"
-          href={contact.WhatsappCta}
+          {...(isWedding
+            ? { href: "#enquire" }
+            : {
+                href: contact.WhatsappCta,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
           className="w-fit bg-secondary uppercase border border-secondary md:flex hidden items-center gap-2 text-white text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-md hover:shadow-lg"
         >
           {pathname === "/" ? (

@@ -59,9 +59,15 @@ const Form2: React.FC<Form2Props> = ({
       onSubmit={handleSubmit}
       className={`grid ${
         !gridView
+<<<<<<< HEAD
           ? "md:grid-cols-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_150px] md:gap-y-5 xl:gap-y-0 xl:divide-x"
           : "gap-2 bg-transparent"
       } grid-cols-2 max-md:gap-4 max-md:divide-y divide-white/15`}
+=======
+          ? "md:grid-cols-10 max-md:gap-4 max-md:divide-y md:divide-x"
+          : "gap-1 bg-transparent divide-y [&>div]:py-3 [&>div]:!px-1"
+      } grid-cols-2 divide-[#E0E0E0]`}
+>>>>>>> d520ac4c3d4055cb53a930c3ab9ba1962c75cbfa
     >
       {/* Full Name Field */}
       <div
