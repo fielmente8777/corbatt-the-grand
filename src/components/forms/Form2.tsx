@@ -63,6 +63,7 @@ const Form2: React.FC<Form2Props> = ({
           : "gap-2 bg-transparent"
       } grid-cols-2 max-md:gap-4 max-md:divide-y divide-white/15`}
     >
+      
       {/* Full Name Field */}
       <div
         className={`col-span-2 min-w-0 relative h-full flex flex-col md:px-3 ${!gridView ? "xl:col-span-1" : ""} ${
