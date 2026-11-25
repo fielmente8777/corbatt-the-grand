@@ -1,10 +1,11 @@
 "use client";
 import { countries } from "@/utils/constent";
-import { ArrowUpIcons, UserIcon, FillMail, FillPhoneIcon } from "@/utils/icons";
+import { UserIcon, FillMail, FillPhoneIcon } from "@/utils/icons";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useQuickForm } from "@/hooks/useQuickForm.ts";
 import { useMemo, useState } from "react";
+import Captcha from "./Captcha";
 
 interface Form2Props {
   setOpen?: React.Dispatch<React.SetStateAction<boolean>>;
@@ -31,6 +32,8 @@ const Form2: React.FC<Form2Props> = ({
     handleDateChange,
     handleSingleDateChange,
     handleSubmit,
+    captchaKey,
+    handleCaptchaChange,
   } = useQuickForm({
     createdFrom: "webform",
     singleDate,
@@ -51,12 +54,14 @@ const Form2: React.FC<Form2Props> = ({
     <form
       onSubmit={handleSubmit}
       className={`grid ${
-        !gridView ? "md:grid-cols-10" : "gap-2 bg-transparent"
-      } grid-cols-2 max-md:gap-4 max-md:divide-y md:divide-x divide-[#E0E0E0]`}
+        !gridView
+          ? "md:grid-cols-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_260px_150px] md:gap-y-5 xl:gap-y-0 xl:divide-x"
+          : "gap-2 bg-transparent"
+      } grid-cols-2 max-md:gap-4 max-md:divide-y divide-white/15`}
     >
       {/* Full Name Field */}
       <div
-        className={`col-span-2 relative h-full flex flex-col md:px-4 ${
+        className={`col-span-2 min-w-0 relative h-full flex flex-col md:px-3 ${!gridView ? "xl:col-span-1" : ""} ${
           rounded && "lg:rounded-l-full"
         }  max-md:py-4 justify-center`}
       >
@@ -71,7 +76,7 @@ const Form2: React.FC<Form2Props> = ({
             placeholder="Full Name"
             onChange={handleInputChange}
             value={formData.fullName}
-            className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
+            className="outline-none min-w-0 w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
           />
         </div>
         {errors.fullName && (
@@ -83,7 +88,7 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Phone Number Field */}
       <div
-        className={`col-span-2 w-full flex flex-col justify-center md:px-4  max-md:py-2.5`}
+        className={`col-span-2 min-w-0 w-full flex flex-col justify-center md:px-3 max-md:py-2.5 ${!gridView ? "xl:col-span-1" : ""}`}
       >
         <div className="flex items-center gap-1.5">
           <span className="text-white">
@@ -93,7 +98,7 @@ const Form2: React.FC<Form2Props> = ({
             aria-label="Country Code"
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="text-white placeholder:text-[#9C9C9C] focus:outline-none w-full bg-transparent"
+            className="shrink-0 text-white placeholder:text-[#9C9C9C] focus:outline-none w-full bg-transparent"
             style={{ width: `${countryCode.length * 2}ch` }}
           >
             {countries.map((country, index) => (
@@ -112,10 +117,10 @@ const Form2: React.FC<Form2Props> = ({
             type="tel"
             name="PhoneNumber"
             aria-label="Phone Number*"
-            placeholder="Phone Number*"
+            placeholder="Phone*"
             onChange={handleInputChange}
             value={formData.PhoneNumber}
-            className="ps-1 outline-none no-spinner appearance-auto w-full h-full text-base text-white placeholder:text-[#9C9C9C] bg-transparent"
+            className="ps-1 min-w-0 outline-none no-spinner appearance-auto w-full h-full text-base text-white placeholder:text-[#9C9C9C] bg-transparent"
           />
         </div>
         {errors.PhoneNumber && (
@@ -127,7 +132,7 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Email Field */}
       <div
-        className={`col-span-2 relative h-full md:px-4 flex flex-col justify-center  max-md:py-2`}
+        className={`col-span-2 min-w-0 relative h-full md:px-3 flex flex-col justify-center max-md:py-2 ${!gridView ? "xl:col-span-1" : ""}`}
       >
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-white" >
@@ -140,7 +145,7 @@ const Form2: React.FC<Form2Props> = ({
             placeholder="Email Id*"
             onChange={handleInputChange}
             value={formData.EmailId}
-            className="outline-none w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
+            className="outline-none min-w-0 w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
           />
         </div>
         {errors.EmailId && (
@@ -152,7 +157,7 @@ const Form2: React.FC<Form2Props> = ({
 
       {/* Date Picker Field */}
       <div
-        className={`col-span-2 flex flex-col md:px-4 justify-center max-md:py-4`}
+        className={`col-span-2 min-w-0 flex flex-col md:px-3 justify-center max-md:py-4 ${!gridView ? "xl:col-span-1" : ""}`}
       >
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-white">
@@ -204,9 +209,20 @@ const Form2: React.FC<Form2Props> = ({
         )}
       </div>
 
+      <div
+        className={`col-span-2 min-w-0 flex flex-col justify-center gap-1 md:px-3 max-md:py-3 ${!gridView ? "xl:col-span-1" : ""}`}
+      >
+        <Captcha key={captchaKey} onChange={handleCaptchaChange} variant="dark" />
+        {errors.captcha && (
+          <span role="alert" className="text-red-500 text-sm px-1">
+            {errors.captcha}
+          </span>
+        )}
+      </div>
+
       {/* Submit Button */}
       <div
-        className={`h-full col-span-2 max-md:col-span-2 md:px-2 ${
+        className={`h-full min-h-11 col-span-2 md:px-2 ${!gridView ? "xl:col-span-1" : ""} ${
           rounded && "lg:rounded-r-full overflow-hidden"
         } ${gridView && "col-span-2"} flex items-center`}
       >
@@ -221,11 +237,8 @@ const Form2: React.FC<Form2Props> = ({
           ) : submitSuccess ? (
             "Thank You!"
           ) : (
-            <span className="flex items-center justify-between px-4">
+            <span className="block whitespace-nowrap px-2">
               {singleDate ? "Inquire Now" : "Book Now"}
-              <span className="text-white">
-                <ArrowUpIcons />
-              </span>
             </span>
           )}
         </button>

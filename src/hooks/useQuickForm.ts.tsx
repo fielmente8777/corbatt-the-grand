@@ -26,6 +26,17 @@ export const useQuickForm = ({
     endDate: null,
   });
   const [errors, setErrors] = useState<QuickFormErrors>({});
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+  const [captchaKey, setCaptchaKey] = useState(0);
+
+  const handleCaptchaChange = useCallback((token: string, answer: string) => {
+    setCaptchaToken(token);
+    setCaptchaAnswer(answer);
+    if (answer) {
+      setErrors((prev) => ({ ...prev, captcha: "" }));
+    }
+  }, []);
   const { min } = getDateInputLimits({ showPast: false });
 
   const validateEmail = (email: string): boolean => {
@@ -85,6 +96,11 @@ export const useQuickForm = ({
       }
     }
 
+    if (captchaAnswer.length !== 5) {
+      newErrors.captcha = "Please enter the 5-digit captcha code";
+      isValid = false;
+    }
+
     setErrors(newErrors);
     
     if (!isValid && onValidationError) {
@@ -92,7 +108,7 @@ export const useQuickForm = ({
     }
     
     return isValid;
-  }, [formData, dateRange, singleDate, onValidationError]);
+  }, [formData, dateRange, singleDate, onValidationError, captchaAnswer]);
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -185,8 +201,10 @@ export const useQuickForm = ({
         : `Check-in: ${formData.checkIn}, Check-out: ${formData.checkOut}`;
 
       const { data } = await axios.post(
-        "https://nexon.eazotel.com/eazotel/addcontacts",
+        "/api/lead/",
         {
+          captchaToken,
+          captchaAnswer,
           Domain: contact.formDomain,
           email: formData.EmailId,
           Name: formData.fullName,
@@ -221,6 +239,10 @@ export const useQuickForm = ({
       alert("An error occurred. Please try again later.");
     } finally {
       setIsSubmitting(false);
+      // captcha token works only once, so load a fresh captcha
+      setCaptchaToken("");
+      setCaptchaAnswer("");
+      setCaptchaKey((k) => k + 1);
     }
   };
 
@@ -236,6 +258,8 @@ export const useQuickForm = ({
     handleSingleDateChange,
     handleSubmit,
     resetForm,
+    captchaKey,
+    handleCaptchaChange,
     setFieldValue: (field: keyof QuickFormData, value: string) => {
       setFormData(prev => ({ ...prev, [field]: value }));
       if (errors[field]) {

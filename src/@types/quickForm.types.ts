@@ -12,6 +12,7 @@ export interface QuickFormErrors {
   fullName?: string;
   PhoneNumber?: string;
   EmailId?: string;
+  captcha?: string;
 }
 
 export interface UseQuickFormProps {
