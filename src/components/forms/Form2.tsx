@@ -5,7 +5,9 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useQuickForm } from "@/hooks/useQuickForm.ts";
 import { useMemo, useState } from "react";
-import Captcha from "./Captcha";
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import Recaptcha from "./Recaptcha";
 
 interface Form2Props {
   setOpen?: React.Dispatch<React.SetStateAction<boolean>>;
@@ -21,6 +23,7 @@ const Form2: React.FC<Form2Props> = ({
   singleDate = false,
 }) => {
   const [countryCode, setCountryCode] = useState("+91");
+  const router = useRouter();
   
   const {
     formData,
@@ -33,7 +36,10 @@ const Form2: React.FC<Form2Props> = ({
     handleSingleDateChange,
     handleSubmit,
     captchaKey,
-    handleCaptchaChange,
+    handleCaptchaError,
+    captchaOpen,
+    closeCaptcha,
+    submitLead,
   } = useQuickForm({
     createdFrom: "webform",
     singleDate,
@@ -41,7 +47,7 @@ const Form2: React.FC<Form2Props> = ({
       if (setOpen) {
         setOpen(false);
       }
-      window.open("/thank-you", "_blank");
+      router.push("/thank-you/");
     },
   });
   const minSelectableDate = useMemo(() => {
@@ -55,7 +61,7 @@ const Form2: React.FC<Form2Props> = ({
       onSubmit={handleSubmit}
       className={`grid ${
         !gridView
-          ? "md:grid-cols-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_260px_150px] md:gap-y-5 xl:gap-y-0 xl:divide-x"
+          ? "md:grid-cols-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_150px] md:gap-y-5 xl:gap-y-0 xl:divide-x"
           : "gap-2 bg-transparent"
       } grid-cols-2 max-md:gap-4 max-md:divide-y divide-white/15`}
     >
@@ -209,17 +215,6 @@ const Form2: React.FC<Form2Props> = ({
         )}
       </div>
 
-      <div
-        className={`col-span-2 min-w-0 flex flex-col justify-center gap-1 md:px-3 max-md:py-3 ${!gridView ? "xl:col-span-1" : ""}`}
-      >
-        <Captcha key={captchaKey} onChange={handleCaptchaChange} variant="dark" />
-        {errors.captcha && (
-          <span role="alert" className="text-red-500 text-sm px-1">
-            {errors.captcha}
-          </span>
-        )}
-      </div>
-
       {/* Submit Button */}
       <div
         className={`h-full min-h-11 col-span-2 md:px-2 ${!gridView ? "xl:col-span-1" : ""} ${
@@ -243,6 +238,61 @@ const Form2: React.FC<Form2Props> = ({
           )}
         </button>
       </div>
+
+      {captchaOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 px-4"
+            onClick={closeCaptcha}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="captcha-title"
+              className="relative w-full max-w-sm rounded-xl bg-white p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") closeCaptcha();
+              }}
+            >
+              <button
+                type="button"
+                onClick={closeCaptcha}
+                disabled={isSubmitting}
+                aria-label="Close"
+                className="absolute right-3 top-3 text-2xl leading-none text-gray-500 hover:text-black disabled:opacity-50"
+              >
+                &times;
+              </button>
+              <h3 id="captcha-title" className="mb-1 text-lg font-semibold text-black">
+                Verify you&apos;re human
+              </h3>
+              <p className="mb-4 text-sm text-gray-600">
+                Tick the box below to submit your enquiry.
+              </p>
+
+              <Recaptcha
+                key={captchaKey}
+                onVerify={submitLead}
+                onExpire={() => handleCaptchaError("Verification expired. Please tick the box again.")}
+                onError={() => handleCaptchaError("Verification failed. Please try again.")}
+              />
+
+              {isSubmitting && (
+                <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-600">
+                  <span className="block h-5 w-5 animate-spin rounded-full border-t-2 border-secondary" />
+                  Submitting your enquiry...
+                </div>
+              )}
+              {errors.captcha && !isSubmitting && (
+                <span role="alert" className="mt-3 block text-center text-sm text-red-500">
+                  {errors.captcha}
+                </span>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </form>
   );
 };

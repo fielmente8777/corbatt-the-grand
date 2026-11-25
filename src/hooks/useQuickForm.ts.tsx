@@ -26,17 +26,9 @@ export const useQuickForm = ({
     endDate: null,
   });
   const [errors, setErrors] = useState<QuickFormErrors>({});
-  const [captchaToken, setCaptchaToken] = useState("");
-  const [captchaAnswer, setCaptchaAnswer] = useState("");
   const [captchaKey, setCaptchaKey] = useState(0);
+  const [captchaOpen, setCaptchaOpen] = useState(false);
 
-  const handleCaptchaChange = useCallback((token: string, answer: string) => {
-    setCaptchaToken(token);
-    setCaptchaAnswer(answer);
-    if (answer) {
-      setErrors((prev) => ({ ...prev, captcha: "" }));
-    }
-  }, []);
   const { min } = getDateInputLimits({ showPast: false });
 
   const validateEmail = (email: string): boolean => {
@@ -96,19 +88,14 @@ export const useQuickForm = ({
       }
     }
 
-    if (captchaAnswer.length !== 5) {
-      newErrors.captcha = "Please enter the 5-digit captcha code";
-      isValid = false;
-    }
-
     setErrors(newErrors);
-    
+
     if (!isValid && onValidationError) {
       onValidationError(newErrors);
     }
-    
+
     return isValid;
-  }, [formData, dateRange, singleDate, onValidationError, captchaAnswer]);
+  }, [formData, dateRange, singleDate, onValidationError]);
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -185,13 +172,39 @@ export const useQuickForm = ({
     setSubmitSuccess(false);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  // Re-mounts the reCAPTCHA checkbox (a token works only once)
+  const reloadCaptcha = () => {
+    setCaptchaKey((k) => k + 1);
+  };
+
+  // Step 1: "Inquire Now" -> check fields, then open the captcha popup
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!validateForm()) {
       return;
     }
 
+    setErrors((prev) => ({ ...prev, captcha: "" }));
+    reloadCaptcha();
+    setCaptchaOpen(true);
+  };
+
+  const closeCaptcha = () => {
+    if (isSubmitting) return;
+    setCaptchaOpen(false);
+    setErrors((prev) => ({ ...prev, captcha: "" }));
+  };
+
+  const handleCaptchaError = (message: string) => {
+    setErrors((prev) => ({ ...prev, captcha: message }));
+  };
+
+  // Step 2: user ticks "I'm not a robot" in the popup -> send the lead
+  const submitLead = async (captchaToken: string) => {
+    if (isSubmitting || !captchaToken) return;
+
+    setErrors((prev) => ({ ...prev, captcha: "" }));
     setIsSubmitting(true);
 
     try {
@@ -204,7 +217,6 @@ export const useQuickForm = ({
         "/api/lead/",
         {
           captchaToken,
-          captchaAnswer,
           Domain: contact.formDomain,
           email: formData.EmailId,
           Name: formData.fullName,
@@ -223,26 +235,32 @@ export const useQuickForm = ({
       );
 
       if (data.Status) {
+        setCaptchaOpen(false);
         resetForm();
         setSubmitSuccess(true);
-        
+
         if (onSubmitSuccess) {
           onSubmitSuccess();
         }
 
         setTimeout(() => setSubmitSuccess(false), 3000);
       } else {
-        alert(data.message || "Something went wrong!");
+        // wrong / expired captcha -> keep popup open and show the error there
+        setErrors((prev) => ({
+          ...prev,
+          captcha: data.message || "Something went wrong! Please try again.",
+        }));
       }
     } catch (error) {
       console.error("Submission error:", error);
-      alert("An error occurred. Please try again later.");
+      setErrors((prev) => ({
+        ...prev,
+        captcha: "An error occurred. Please try again later.",
+      }));
     } finally {
       setIsSubmitting(false);
       // captcha token works only once, so load a fresh captcha
-      setCaptchaToken("");
-      setCaptchaAnswer("");
-      setCaptchaKey((k) => k + 1);
+      reloadCaptcha();
     }
   };
 
@@ -259,7 +277,10 @@ export const useQuickForm = ({
     handleSubmit,
     resetForm,
     captchaKey,
-    handleCaptchaChange,
+    handleCaptchaError,
+    captchaOpen,
+    closeCaptcha,
+    submitLead,
     setFieldValue: (field: keyof QuickFormData, value: string) => {
       setFormData(prev => ({ ...prev, [field]: value }));
       if (errors[field]) {
