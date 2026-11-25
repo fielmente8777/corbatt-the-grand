@@ -1,3 +1,6 @@
+import VideoBanner from "@/components/Banner/VideoBanner";
+import Form2 from "@/components/forms/Form2";
+import { Container, Section } from "@/components/sectionComponants";
 import SlidingTitle from "@/components/sliders/SlidingTitle";
 import { Metadata } from "next";
 import { corbettLandingData } from "../(home)/components/LandingPageData";
@@ -8,7 +11,8 @@ import { corbettWeddingData } from "./components/corbettWeddingData";
 import Curated from "./components/Curated";
 import Faq from "./components/Faq";
 import Intro from "./components/Intro";
-import WeddingHero from "./components/WeddingHero";
+// New hero (form above the fold) - turned off for now, old video banner is used below.
+// import WeddingHero from "./components/WeddingHero";
 import {
   GuestExperiences,
   RealWeddings,
@@ -46,8 +50,20 @@ export const metadata: Metadata = {
 export default function WeddingPage() {
   return (
     <main>
-      <WeddingHero />
-      {/* 
+      {/* <WeddingHero /> */}
+      <VideoBanner {...corbettWeddingData.bannerData} />
+      {/* id="enquire": all "Inquire now" buttons on this page scroll to this form */}
+      <Section id="enquire" className="scroll-mt-6">
+        <Container>
+          <h2 className="text-secondary text-center md:text-3xl text-2xl uppercase mb-6">
+            Enjoy a 10% Discount on WEDDING BOOKINGS! Limited DATES AvailablE!
+          </h2>
+        </Container>
+        <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
+          <Form2 rounded singleDate />
+        </Container>
+      </Section>
+      {/*
       <Gallery {...corbettWeddingData.gallery} />
       <WeddingServices {...corbettWeddingData.weddingServicesData} /> */}
       <WeddingUsps {...corbettWeddingData.uspData} />
