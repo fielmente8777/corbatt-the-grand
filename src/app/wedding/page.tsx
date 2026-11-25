@@ -50,6 +50,7 @@ export const metadata: Metadata = {
 export default function WeddingPage() {
   return (
     <main>
+      
       {/* <WeddingHero /> */}
       <VideoBanner {...corbettWeddingData.bannerData} />
       {/* id="enquire": all "Inquire now" buttons on this page scroll to this form */}
