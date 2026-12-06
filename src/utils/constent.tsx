@@ -4,6 +4,7 @@ I’m planning a family vacation at Corbett The Grand.
 Kindly share details on room options, amenities, and availability for my travel dates.  
 Looking forward to your response.
 `);
+
 export const contact = {
   email: "reservation@corbettthegrand.com",
   email2: "ashwani@corbettthegrand.com",
