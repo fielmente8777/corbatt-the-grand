@@ -465,7 +465,7 @@ export const corbettLandingData = {
     title: "<i>Contact Us</i>",
     address:
       "Vill. Santoshpur Choi, Near Hanuman Dham, Ramnagar – 244715, Uttarakhand, India",
-    phones: ["+91 89589 88800", "+91 98710 10068"],
+    phones: ["+91 89589 88800"],
     email: "reservation@corbettthegrand.com",
   },
 };

@@ -1,7 +1,7 @@
 import { DateRangeType, QuickFormData, QuickFormErrors, UseQuickFormProps } from "@/@types/quickForm.types";
 import { contact } from "@/utils/constent";
 import axios from "axios";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { getDateInputLimits } from "./getDateInputLimits";
 
 const initialFormData: QuickFormData = {
@@ -28,6 +28,9 @@ export const useQuickForm = ({
   const [errors, setErrors] = useState<QuickFormErrors>({});
   const [captchaKey, setCaptchaKey] = useState(0);
   const [captchaOpen, setCaptchaOpen] = useState(false);
+  // Synchronous lock: state updates are async, so a fast double click / double
+  // Enter could otherwise send the same lead twice before `isSubmitting` renders.
+  const submitLockRef = useRef(false);
 
   const { min } = getDateInputLimits({ showPast: false });
 
@@ -181,6 +184,8 @@ export const useQuickForm = ({
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (submitLockRef.current || captchaOpen) return;
+
     if (!validateForm()) {
       return;
     }
@@ -191,14 +196,16 @@ export const useQuickForm = ({
   };
 
   const closeCaptcha = () => {
-    if (isSubmitting) return;
+    if (submitLockRef.current) return;
     setCaptchaOpen(false);
     setErrors((prev) => ({ ...prev, captcha: "" }));
   };
 
   // Step 2: user enters the code in the popup -> send the lead
   const submitLead = async (captchaToken: string, captchaAnswer: string) => {
-    if (isSubmitting || !captchaToken || captchaAnswer.length !== 5) return;
+    if (submitLockRef.current || !captchaToken || captchaAnswer.length !== 5) return;
+    submitLockRef.current = true;
+    let succeeded = false;
 
     setErrors((prev) => ({ ...prev, captcha: "" }));
     setIsSubmitting(true);
@@ -232,6 +239,7 @@ export const useQuickForm = ({
       );
 
       if (data.Status) {
+        succeeded = true;
         setCaptchaOpen(false);
         resetForm();
         setSubmitSuccess(true);
@@ -255,9 +263,19 @@ export const useQuickForm = ({
         captcha: "An error occurred. Please try again later.",
       }));
     } finally {
-      setIsSubmitting(false);
-      // captcha token works only once, so load a fresh captcha
-      reloadCaptcha();
+      if (succeeded) {
+        // keep the form locked while the page redirects to /thank-you,
+        // then release it as a fallback in case no navigation happens
+        setTimeout(() => {
+          submitLockRef.current = false;
+          setIsSubmitting(false);
+        }, 5000);
+      } else {
+        submitLockRef.current = false;
+        setIsSubmitting(false);
+        // captcha token works only once, so load a fresh captcha
+        reloadCaptcha();
+      }
     }
   };
 

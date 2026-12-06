@@ -41,7 +41,7 @@ const NavBar = () => {
         <Link
           target="_blank"
           rel="noopener noreferrer"
-          href={`tel:${contact.phone[0]}`}
+          href={`tel:${contact.phone[0].replace(/\s+/g, "")}`}
           className="w-fit bg-secondary  border border-secondary md:hidden flex items-center gap-2 text-white text-lg md:px-8 md:py-2 p-4 transition-all duration-300 ease-in-out hover:scale-95 rounded-full hover:shadow-lg"
         >
           <FillCallIcon />

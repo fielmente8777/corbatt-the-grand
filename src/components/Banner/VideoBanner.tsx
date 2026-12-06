@@ -33,6 +33,7 @@ const VideoBanner: React.FC<BannerProps> = ({
           muted
           controls={false}
           preload="auto"
+          priority
         />
         {/* Call Button */}
         <Link

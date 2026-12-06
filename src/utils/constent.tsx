@@ -7,13 +7,14 @@ Looking forward to your response.
 export const contact = {
   email: "reservation@corbettthegrand.com",
   email2: "ashwani@corbettthegrand.com",
-  // WhatsApp Business number (Corbett The Grand) - used for every WhatsApp link
-  whatsapp: "+1 711-745-9883",
+  // Single number for ALL calls & WhatsApp (Corbett The Grand)
+  whatsapp: "+91 89589 88800",
   phone: [
     "+91 89589 88800",
-    // "+91 98710 10068"
   ],
   contactInfos: {
+    // Department numbers - shown ONLY in the footer & contact page (client request).
+    // Every call / WhatsApp button elsewhere uses contact phone[0] / whatsapp above.
     individualStays: {
       phoneNumbers: ["+91-8958988800", "+91-8958988833"],
       emails: ["khushal@corbettthegrand.com", "ashwani@corbettthegrand.com"],
@@ -36,7 +37,7 @@ export const contact = {
     linkedin: "https://www.linkedin.com",
     twitter: "https://x.com/corbettgrand",
   },
-  WhatsappCta: `https://wa.me/17117459883?text=${enCodeText}`,
+  WhatsappCta: `https://wa.me/918958988800?text=${enCodeText}`,
   formDomain: "corbettthegrand",
 };
 
