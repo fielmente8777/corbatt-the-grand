@@ -221,15 +221,15 @@ export const useQuickForm = ({
         {
           captchaToken,
           captchaAnswer,
-          Domain: contact.formDomain,
+          domain: contact.formDomain,
           email: formData.EmailId,
-          Name: formData.fullName,
-          Contact: formData.PhoneNumber,
-          Description: description,
-          check_in: formData.checkIn,
-          check_out: formData.checkOut,
-          created_from: createdFrom,
-          source_url: window.location.href,
+          name: formData.fullName,
+          phone: formData.PhoneNumber,
+          message: description,
+          checkIn: formData.checkIn,
+          checkOut: formData.checkOut,
+          source: createdFrom,
+          sourceUrl: window.location.href,
         },
         {
           headers: {
@@ -238,7 +238,7 @@ export const useQuickForm = ({
         }
       );
 
-      if (data.Status) {
+      if (data.success) {
         succeeded = true;
         setCaptchaOpen(false);
         resetForm();
