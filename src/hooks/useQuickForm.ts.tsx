@@ -1,5 +1,7 @@
 import { DateRangeType, QuickFormData, QuickFormErrors, UseQuickFormProps } from "@/@types/quickForm.types";
 import { contact } from "@/utils/constent";
+import { toLocalDateString } from "@/utils/localDate";
+import { trackLeadSuccess } from "@/utils/trackLead";
 import axios from "axios";
 import { useCallback, useRef, useState } from "react";
 import { getDateInputLimits } from "./getDateInputLimits";
@@ -12,18 +14,28 @@ const initialFormData: QuickFormData = {
   EmailId: "",
 };
 
+// "2026-12-30" -> that day in the visitor's own time zone
+const parseLocalDate = (value?: string): Date | null =>
+  value ? new Date(`${value}T00:00:00`) : null;
+
 export const useQuickForm = ({
   createdFrom,
   singleDate = false,
+  countryCode = "+91",
+  defaultDates,
+  formName = "enquiry",
   onSubmitSuccess,
   onValidationError,
 }: UseQuickFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [formData, setFormData] = useState<QuickFormData>(initialFormData);
+  const [formData, setFormData] = useState<QuickFormData>({
+    ...initialFormData,
+    ...defaultDates,
+  });
   const [dateRange, setDateRange] = useState<DateRangeType>({
-    startDate: null,
-    endDate: null,
+    startDate: parseLocalDate(defaultDates?.checkIn),
+    endDate: parseLocalDate(defaultDates?.checkOut),
   });
   const [errors, setErrors] = useState<QuickFormErrors>({});
   const [captchaKey, setCaptchaKey] = useState(0);
@@ -53,10 +65,8 @@ export const useQuickForm = ({
       isValid = false;
     }
 
-    if (!formData.EmailId.trim()) {
-      newErrors.EmailId = "Please enter your email";
-      isValid = false;
-    } else if (!validateEmail(formData.EmailId)) {
+    // email is optional: the lead API saves and alerts on name + phone
+    if (formData.EmailId.trim() && !validateEmail(formData.EmailId.trim())) {
       newErrors.EmailId = "Please enter a valid email";
       isValid = false;
     }
@@ -121,7 +131,7 @@ export const useQuickForm = ({
       endDate: end,
     });
 
-    const checkInString = start ? start.toISOString().split("T")[0] : "";
+    const checkInString = start ? toLocalDateString(start) : "";
     
     // For single date mode, only set checkIn
     if (singleDate) {
@@ -135,7 +145,7 @@ export const useQuickForm = ({
       }
     } else {
       // For range mode, set both dates
-      const checkOutString = end ? end.toISOString().split("T")[0] : "";
+      const checkOutString = end ? toLocalDateString(end) : "";
       
       setFormData((prev) => ({
         ...prev,
@@ -156,7 +166,7 @@ export const useQuickForm = ({
       endDate: null,
     });
 
-    const dateString = date ? date.toISOString().split("T")[0] : "";
+    const dateString = date ? toLocalDateString(date) : "";
     
     setFormData((prev) => ({
       ...prev,
@@ -222,9 +232,9 @@ export const useQuickForm = ({
           captchaToken,
           captchaAnswer,
           domain: contact.formDomain,
-          email: formData.EmailId,
+          email: formData.EmailId.trim(),
           name: formData.fullName,
-          phone: formData.PhoneNumber,
+          phone: countryCode + formData.PhoneNumber,
           message: description,
           checkIn: formData.checkIn,
           checkOut: formData.checkOut,
@@ -240,6 +250,7 @@ export const useQuickForm = ({
 
       if (data.success) {
         succeeded = true;
+        trackLeadSuccess(formName);
         setCaptchaOpen(false);
         resetForm();
         setSubmitSuccess(true);

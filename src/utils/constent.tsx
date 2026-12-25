@@ -1,4 +1,7 @@
-export const enCodeText = encodeURIComponent(`
+import { isNewYearSeason, NEW_YEAR_WHATSAPP_TEXT } from "./season";
+
+// New Year message until 1 January 2027, then the usual one
+export const enCodeText = encodeURIComponent(isNewYearSeason() ? NEW_YEAR_WHATSAPP_TEXT : `
 Hello 
 I’m planning a family vacation at Corbett The Grand.  
 Kindly share details on room options, amenities, and availability for my travel dates.  
@@ -39,6 +42,9 @@ export const contact = {
     twitter: "https://x.com/corbettgrand",
   },
   WhatsappCta: `https://wa.me/918958988800?text=${enCodeText}`,
+  WhatsappWeddingCta: `https://wa.me/918958988800?text=${encodeURIComponent(
+    "Hello! I’m planning a wedding at Corbett The Grand. Could you share available dates, venues and packages?"
+  )}`,
   formDomain: "corbettthegrand",
 };
 

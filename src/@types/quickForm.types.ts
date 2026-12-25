@@ -18,6 +18,11 @@ export interface QuickFormErrors {
 export interface UseQuickFormProps {
   createdFrom: string;
   singleDate?: boolean; // New prop for single date mode
+  countryCode?: string;
+  /** dates filled in when the form opens, "YYYY-MM-DD" */
+  defaultDates?: { checkIn: string; checkOut: string };
+  /** name sent with the Google Tag Manager form event */
+  formName?: string;
   onSubmitSuccess?: () => void;
   onValidationError?: (errors: QuickFormErrors) => void;
 }

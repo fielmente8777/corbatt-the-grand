@@ -12,16 +12,16 @@ function Call({ callNumber }: { callNumber: string }) {
     }
   return (
     <div
-      className={`fixed bottom-10 lg:left-3  left-4 z-20 cursor-pointer`}
+      className="fixed z-20 bottom-9 left-[calc(50vw-40px)] md:bottom-10 md:left-3"
     >
       <Link
         href={`tel:${(callNumber || "+918958988800").replace(/\s+/g, "")}`}
         target="_blank"
         rel="noreferrer"
-        className="w-12 h-12 rounded-full flex items-center justify-center bg-blue-700 hover:bg-secondary/95 hover:shadow-2xl transition-all"
+        className="h-12 w-[calc(50vw-64px)] md:w-12 rounded-full flex items-center justify-center gap-2 shadow-lg bg-blue-700 hover:bg-secondary/95 hover:shadow-2xl transition-all"
       >
-        <IoCall size={29} color="white" />
-        <span className="sr-only">call</span>
+        <IoCall size={24} color="white" aria-hidden="true" />
+        <span className="font-semibold text-white md:sr-only">Call</span>
       </Link>
     </div>
   );

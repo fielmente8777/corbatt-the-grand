@@ -61,7 +61,7 @@ export default function WeddingPage() {
           </h2>
         </Container>
         <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
-          <Form2 rounded singleDate />
+          <Form2 rounded singleDate formName="landing-wedding" />
         </Container>
       </Section>
       {/*

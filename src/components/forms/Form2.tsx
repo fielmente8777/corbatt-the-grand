@@ -13,6 +13,8 @@ interface Form2Props {
   gridView?: boolean;
   rounded?: boolean;
   singleDate?: boolean; // New prop for single date mode
+  defaultDates?: { checkIn: string; checkOut: string };
+  formName?: string;
 }
 
 const Form2: React.FC<Form2Props> = ({
@@ -20,6 +22,8 @@ const Form2: React.FC<Form2Props> = ({
   gridView = false,
   rounded = false,
   singleDate = false,
+  defaultDates,
+  formName,
 }) => {
   const [countryCode, setCountryCode] = useState("+91");
   const router = useRouter();
@@ -41,6 +45,9 @@ const Form2: React.FC<Form2Props> = ({
   } = useQuickForm({
     createdFrom: "webform",
     singleDate,
+    countryCode,
+    defaultDates,
+    formName,
     onSubmitSuccess: () => {
       if (setOpen) {
         setOpen(false);
@@ -78,7 +85,7 @@ const Form2: React.FC<Form2Props> = ({
             type="text"
             name="fullName"
             aria-label="Full Name*"
-            placeholder="Full Name"
+            placeholder="Full Name*"
             onChange={handleInputChange}
             value={formData.fullName}
             className="outline-none min-w-0 w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
@@ -146,8 +153,8 @@ const Form2: React.FC<Form2Props> = ({
           <input
             type="email"
             name="EmailId"
-            aria-label="Email Id*"
-            placeholder="Email Id*"
+            aria-label="Email Id (optional)"
+            placeholder="Email Id (optional)"
             onChange={handleInputChange}
             value={formData.EmailId}
             className="outline-none min-w-0 w-full h-full bg-transparent text-base text-white placeholder:text-[#9C9C9C]"
@@ -222,7 +229,6 @@ const Form2: React.FC<Form2Props> = ({
       >
         <button
           type="submit"
-          aria-label="Book Now"
           className="text-center bg-secondary py-2 w-full h-full text-white font-medium rounded-md hover:bg-secondary duration-300 transition-all ease-in-out capitalize disabled:opacity-50"
           disabled={isSubmitting}
         >
@@ -232,7 +238,7 @@ const Form2: React.FC<Form2Props> = ({
             "Thank You!"
           ) : (
             <span className="block whitespace-nowrap px-2">
-              {singleDate ? "Inquire Now" : "Book Now"}
+              {singleDate ? "Inquire Now" : "Get Rates"}
             </span>
           )}
         </button>

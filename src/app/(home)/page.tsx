@@ -1,5 +1,9 @@
 import VideoBanner from "@/components/Banner/VideoBanner";
 import Form2 from "@/components/forms/Form2";
+import NewYearHero from "@/components/newYear/NewYearHero";
+import NewYearProgramme from "@/components/newYear/NewYearProgramme";
+import { isNewYearSeason } from "@/utils/season";
+import type { Metadata } from "next";
 import {
   Container,
   Section
@@ -12,9 +16,26 @@ import Partners from "./components/Partners";
 import Rooms from "./components/Rooms";
 import Testimonials from "./components/Testimonials";
 
+export function generateMetadata(): Metadata {
+  if (!isNewYearSeason()) return {}; // falls back to the title in layout.tsx
+  return {
+    title: "New Year 2027 in Jim Corbett | Corbett The Grand, Ramnagar",
+    description:
+      "Celebrate New Year in Jim Corbett from 30 December 2026 to 1 January 2027 at Corbett The Grand: live band, DJ, gala buffet dinner and midnight cake cutting in Ramnagar.",
+  };
+}
+
 export default function Home() {
+  const newYear = isNewYearSeason();
   return (
     <main className="">
+      {newYear ? (
+        <>
+          <NewYearHero />
+          <NewYearProgramme />
+        </>
+      ) : (
+        <>
       <VideoBanner {...corbettLandingData.bannerData} />
       <Section>
         <Container>
@@ -23,9 +44,12 @@ export default function Home() {
           </h2>
         </Container>
         <Container className="md:rounded-3xl md:shadow-xl md:p-5 bg-primary max-md:py-4">
-          <Form2 rounded singleDate />
+          {/* a stay needs check-in and check-out, not one "event date" */}
+          <Form2 rounded formName="landing-stay" />
         </Container>
       </Section>
+        </>
+      )}
 
       <AboutUs {...corbettLandingData.aboutData} />
       <Partners partners={corbettLandingData.partners.cards} />
