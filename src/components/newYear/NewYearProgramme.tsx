@@ -6,12 +6,12 @@ const days = [
   {
     date: "30 December",
     title: "Arrival & welcome",
-    items: ["Punjabi dhol and tikka welcome", "High tea and Kumaoni dance on the lawn", "Live singing, DJ and buffet dinner"],
+    items: ["Punjabi dhol and tikka welcome at noon on check-in day", "Wildlife film and high tea on the lawn", "Live singing, DJ and buffet dinner"],
   },
   {
     date: "31 December",
     title: "New Year’s Eve",
-    items: ["Children’s carnival with games and competitions", "Live band, dance shows and DJ", "Gala buffet dinner and midnight cake cutting"],
+    items: ["The Grand Carnival for all ages: games and caricature artists", "Live band, dance shows and DJ", "Gala buffet dinner and midnight cake cutting"],
   },
   {
     date: "1 January",
